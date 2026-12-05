@@ -101,6 +101,24 @@ This compiles the main project and then runs the tests. Under the hood, the test
 
 The tests cover all resource endpoints (accounts, operations, transfers, categories, groups, tags, users, balances).
 
+## Checking a live deployment
+
+Two read-only checks for production (e.g. after a deploy or a database upgrade). Neither writes to the database.
+
+The database, through Prisma, in a `READ ONLY` transaction: every model with the queries the API uses, balances (Prisma vs SQL) and row counts.
+
+```sh
+cd main && DATABASE_URL=... npm run check-database
+```
+
+The deployed API, over HTTP: health, login, every list and one item of each, balances, logout. Login creates a session in Redis; nothing else is written.
+
+```sh
+cd tests && DENARII_USERNAME=... DENARII_PASSWORD=... npm run test-post-deployment
+```
+
+`DENARII_URL` defaults to `https://denarii.onrender.com`. Keep the credentials in a file outside the repo and load it into the env (e.g. `set -a; . ~/.config/denarii/credentials.env; set +a`).
+
 ## Build
 
 ```sh
@@ -185,6 +203,7 @@ Common patterns:
 | `compile` / `c` | Compiles TypeScript to JavaScript |
 | `compile-on-ci` | Same `tsc` command as `compile`, but skips the `postcompile` SQL-formatting hook. Used in CI where formatting isn't needed |
 | `check-types` | Type-checks without emitting JS files. Useful for quick validation |
+| `check-database` | Read-only check of the database in `DATABASE_URL` (see "Checking a live deployment") |
 | `decompile` / `d` | Removes all compiled `.js` and `.js.map` files |
 | `execute` / `x` | Runs the server with the Node.js debugger enabled (`--inspect`) |
 | `start` | Starts nodemon for development |
@@ -199,6 +218,7 @@ Common patterns:
 |--------|---------|
 | `test` | Starts PostgreSQL and Redis Docker containers, runs migrations, runs the integration tests with Vitest, then stops the containers |
 | `test-once-on-ci` | Same as `test` but skips Docker setup (CI already provides PostgreSQL and Redis as services) |
+| `test-post-deployment` | Read-only tests against the deployed API (see "Checking a live deployment") |
 | `start` | Watches for changes and re-runs tests automatically via nodemon |
 | `show-data` | Prints all test fixture data as readable tables and saves to `test-data.txt` |
 | `save-test-output` | Same as `test` but captures verbose test output to `test-output.txt` |

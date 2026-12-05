@@ -42,6 +42,7 @@
     "compile": "tsc",
     "compile-on-ci": "tsc",
     "check-types": "tsc --noEmit --project ./tsconfig.json",
+    "check-database": "node tools/check-database.js",
     "cli": "node --require dotenv/config src/cli/cli.js",
     "decompile": "tsc --build --clean",
     "d": "npm run decompile",

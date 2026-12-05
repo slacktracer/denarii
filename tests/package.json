@@ -31,7 +31,8 @@
     "show-data": "node ./data/show-data.js > test-data.txt",
     "start": "nodemon",
     "test": "chmod +x ./tools/test.sh && ./tools/test.sh",
-    "test-once-on-ci": "chmod +x ./tools/test-once-on-ci.sh && ./tools/test-once-on-ci.sh"
+    "test-once-on-ci": "chmod +x ./tools/test-once-on-ci.sh && ./tools/test-once-on-ci.sh",
+    "test-post-deployment": "vitest run --config ./vitest.config.post-deployment.ts"
   },
   "type": "module",
   "version": "1.0.0-build.14"
