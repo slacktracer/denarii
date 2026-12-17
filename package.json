@@ -19,6 +19,7 @@
     "lint": "pnpm -C main run lint && pnpm -C tests run lint",
     "lint-check": "pnpm -C main run lint-check && pnpm -C tests run lint-check",
     "lint-staged": "lint-staged",
+    "postinstall": "pnpm -C main run prisma:generate",
     "postversion": "git push --follow-tags",
     "version": "pnpm version $(node -p \"require('./package.json').version\") --no-git-checks --no-git-tag-version -C main && pnpm version $(node -p \"require('./package.json').version\") --no-git-checks --no-git-tag-version -C tests && git add main/package.json tests/package.json pnpm-lock.yaml",
     "verify": "pnpm run check-types && pnpm run lint-check && pnpm run format-check",
