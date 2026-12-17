@@ -48,7 +48,7 @@ export const createExpressApplication = async () => {
 
     expressApplication.get(
       healthCheckEndpoint,
-      async (request: Request, response: Response) => {
+      async (_request: Request, response: Response) => {
         let database = false;
         let kv = false;
 
