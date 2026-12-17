@@ -4,6 +4,7 @@
     "lint-staged": "^13.0.3"
   },
   "name": "denarii",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "apply-migrations": "./build/node_modules/.bin/prisma migrate deploy --schema ./build/prisma/schema.prisma",
     "build": "chmod +x ./build.sh && ./build.sh",
