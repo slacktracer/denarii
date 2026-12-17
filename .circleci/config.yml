@@ -15,8 +15,10 @@ jobs:
 #          key: node-deps-v1-{{ .Branch }}-{{ checksum "package.json" }}-{{checksum "package-lock.json" }}
 #          paths:
 #            - node_modules
+      # The gate scripts run through pnpm; install it (npm here is only the bootstrap).
+      - run: sudo npm install -g pnpm@12.11.2
       - run: npm run lint
-      - run: npm run verify
+      - run: pnpm run verify
 
   test:
     docker:
