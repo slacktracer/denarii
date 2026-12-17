@@ -1,3 +1,5 @@
+import type { Command } from "commander";
+
 import { transfers } from "../../../persistence/persistence.js";
 import { print } from "../../objects/print.js";
 
@@ -9,14 +11,14 @@ const {
   updateTransfer,
 } = transfers;
 
-export const createCommands = ({ program }) => {
+export const createCommands = ({ program }: { program: Command }) => {
   const transfersCommand = program.command("transfers");
 
   transfersCommand
     .command("create")
     .requiredOption("-d, --data <data>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
+    .action(async (options: { data: string; userID: string }) => {
       const { userID } = options;
 
       const data = JSON.parse(options.data);
@@ -34,7 +36,7 @@ export const createCommands = ({ program }) => {
     .command("delete")
     .requiredOption("--transferID <id>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
+    .action(async (options: { transferID: string; userID: string }) => {
       const { transferID, userID } = options;
 
       await deleteTransfer({ transferID, userID });
@@ -46,7 +48,7 @@ export const createCommands = ({ program }) => {
     .command("read")
     .option("--transferID <id>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
+    .action(async (options: { transferID?: string; userID: string }) => {
       const { transferID, userID } = options;
 
       if (transferID) {
@@ -70,19 +72,21 @@ export const createCommands = ({ program }) => {
     .requiredOption("-d, --data <data>")
     .requiredOption("--transferID <id>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
-      const { transferID, userID } = options;
+    .action(
+      async (options: { data: string; transferID: string; userID: string }) => {
+        const { transferID, userID } = options;
 
-      const data = JSON.parse(options.data);
+        const data = JSON.parse(options.data);
 
-      const transfer = JSON.stringify(
-        await updateTransfer({ transferID, data, userID }),
-        null,
-        2,
-      );
+        const transfer = JSON.stringify(
+          await updateTransfer({ transferID, data, userID }),
+          null,
+          2,
+        );
 
-      print.info(transfer);
-    });
+        print.info(transfer);
+      },
+    );
 
   return transfersCommand;
 };
