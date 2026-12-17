@@ -1,3 +1,5 @@
+import type { Command } from "commander";
+
 import { operations } from "../../../persistence/persistence.js";
 import { print } from "../../objects/print.js";
 
@@ -9,14 +11,14 @@ const {
   updateOperation,
 } = operations;
 
-export const createCommands = ({ program }) => {
+export const createCommands = ({ program }: { program: Command }) => {
   const operationsCommand = program.command("operations");
 
   operationsCommand
     .command("create")
     .requiredOption("-d, --data <data>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
+    .action(async (options: { data: string; userID: string }) => {
       const { userID } = options;
 
       const data = JSON.parse(options.data);
@@ -33,7 +35,7 @@ export const createCommands = ({ program }) => {
   operationsCommand
     .command("delete")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
+    .action(async (options: { operationID?: string; userID: string }) => {
       const { operationID, userID } = options;
 
       await deleteOperation({ operationID, userID });
@@ -45,39 +47,51 @@ export const createCommands = ({ program }) => {
     .command("read")
     .option("--id <id>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
-      const { operationID, userID } = options;
+    .action(
+      async (options: {
+        id?: string;
+        operationID?: string;
+        userID: string;
+      }) => {
+        const { operationID, userID } = options;
 
-      if (operationID) {
-        const operation = await readOperation({ operationID, userID });
+        if (operationID) {
+          const operation = await readOperation({ operationID, userID });
 
-        print.info(operation);
+          print.info(operation);
 
-        return;
-      }
+          return;
+        }
 
-      const operations = await readOperations({ datetimeRange: [], userID });
+        const operations = await readOperations({ datetimeRange: [], userID });
 
-      print.table(operations);
-    });
+        print.table(operations);
+      },
+    );
 
   operationsCommand
     .command("update")
     .requiredOption("-d, --data <data>")
     .requiredOption("--userID <id>")
-    .action(async (options) => {
-      const { operationID, userID } = options;
+    .action(
+      async (options: {
+        data: string;
+        operationID?: string;
+        userID: string;
+      }) => {
+        const { operationID, userID } = options;
 
-      const data = JSON.parse(options.data);
+        const data = JSON.parse(options.data);
 
-      const operation = JSON.stringify(
-        await updateOperation({ operationID, data, userID }),
-        null,
-        2,
-      );
+        const operation = JSON.stringify(
+          await updateOperation({ operationID, data, userID }),
+          null,
+          2,
+        );
 
-      print.info(operation);
-    });
+        print.info(operation);
+      },
+    );
 
   return operationsCommand;
 };
