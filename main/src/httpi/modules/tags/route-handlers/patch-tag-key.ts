@@ -1,9 +1,11 @@
+import type { Request, Response } from "express";
+
 import { tags } from "../../../../domain/domain.js";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.js";
 
 const { updateTagKey } = tags;
 
-export const patchTagKey = async (request, response) => {
+export const patchTagKey = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { tagKeyID } = request.params;

@@ -48,3 +48,20 @@ export type createUserParameter = {
     username: string;
   };
 };
+
+export type loginParameter = {
+  password: string;
+  username: string;
+};
+
+export type sessionUser = {
+  createdAt: Date;
+  createdAtTimezone: string;
+  deleted: boolean;
+  email: string;
+  secret: string;
+  updatedAt: Date | null;
+  updatedAtTimezone: string;
+  userID: string;
+  username: string;
+};

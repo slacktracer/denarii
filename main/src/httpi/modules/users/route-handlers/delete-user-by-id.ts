@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_USER,
@@ -9,7 +11,7 @@ import { print } from "../../../objects/print.js";
 
 const { deleteUser } = users;
 
-export const deleteUserByID = async (request, response) => {
+export const deleteUserByID = async (request: Request, response: Response) => {
   const { userID } = request.params;
 
   const result = await tryCatch(deleteUser, {

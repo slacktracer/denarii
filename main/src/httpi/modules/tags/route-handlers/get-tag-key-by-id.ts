@@ -1,8 +1,10 @@
+import type { Request, Response } from "express";
+
 import { tags } from "../../../../domain/domain.js";
 
 const { readTagKey } = tags;
 
-export const getTagKeyByID = async (request, response) => {
+export const getTagKeyByID = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { tagKeyID } = request.params;

@@ -1,5 +1,6 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
+import type { Request, Response } from "express";
 import express from "express";
 import helmet from "helmet";
 
@@ -17,6 +18,13 @@ export const createExpressApplication = async () => {
   }
 
   const healthCheckEndpoint = process.env.HEALTH_CHECK_ENDPOINT;
+
+  if (healthCheckEndpoint === undefined) {
+    print.error("NO_HEALTH_CHECK_ENDPOINT");
+
+    process.exit(1);
+  }
+
   const port = Number(process.env.PORT);
 
   const expressApplication = express();
@@ -34,26 +42,31 @@ export const createExpressApplication = async () => {
   try {
     if (process.env.NODE_ENV !== "test") {
       await new Promise((resolve) => {
-        expressApplication.listen(port, resolve);
+        expressApplication.listen(port, () => resolve(undefined));
       });
     }
 
-    expressApplication.get(healthCheckEndpoint, async (request, response) => {
-      let database = false;
-      let kv = false;
+    expressApplication.get(
+      healthCheckEndpoint,
+      async (request: Request, response: Response) => {
+        let database = false;
+        let kv = false;
 
-      try {
-        await db.$queryRaw`SELECT 1`;
-        database = true;
-      } catch {}
+        try {
+          await db.$queryRaw`SELECT 1`;
+          database = true;
+        } catch {}
 
-      try {
-        await redisClient.ping();
-        kv = true;
-      } catch {}
+        try {
+          await redisClient.ping();
+          kv = true;
+        } catch {}
 
-      response.status(database && kv ? 200 : 503).json({ build, database, kv });
-    });
+        response
+          .status(database && kv ? 200 : 503)
+          .json({ build, database, kv });
+      },
+    );
 
     print.info(`Server listening on port ${port}`);
     print.info(`Health checks available at ${healthCheckEndpoint}`);
@@ -61,5 +74,7 @@ export const createExpressApplication = async () => {
     return expressApplication;
   } catch (error) {
     print.error(error);
+
+    process.exit(1);
   }
 };

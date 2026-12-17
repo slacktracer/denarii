@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_TAG_KEY,
@@ -9,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteTagKey } = tags;
 
-export const deleteTagKeyByID = async (request, response) => {
+export const deleteTagKeyByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { tagKeyID } = request.params;

@@ -1,4 +1,8 @@
-export const filterOutUndefinedEntries = ({ object }) => {
+export const filterOutUndefinedEntries = ({
+  object,
+}: {
+  object: Record<string, unknown>;
+}) => {
   const filteredEntries = Object.entries(object).filter(
     ([, value]) => value !== undefined,
   );

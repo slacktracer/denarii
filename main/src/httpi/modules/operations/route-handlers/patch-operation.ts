@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_ACCOUNT,
@@ -11,7 +13,7 @@ import { print } from "../../../objects/print.js";
 
 const { updateOperation } = operations;
 
-export const patchOperation = async (request, response) => {
+export const patchOperation = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { operationID } = request.params;

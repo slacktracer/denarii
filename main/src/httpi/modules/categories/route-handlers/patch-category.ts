@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   categories,
   CustomError,
@@ -10,7 +12,7 @@ import { print } from "../../../objects/print.js";
 
 const { updateCategory } = categories;
 
-export const patchCategory = async (request, response) => {
+export const patchCategory = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { categoryID } = request.params;

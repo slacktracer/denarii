@@ -1,23 +1,22 @@
 import bcrypt from "bcrypt";
 
 import { users } from "../../../../domain/domain.js";
+import type { loginParameter } from "../../../../types.js";
 
-export const login = async ({ password, username }) => {
+export const login = async ({ password, username }: loginParameter) => {
   const user = await users.readUserByUsername({ username });
 
   if (user === null) {
     return false;
   }
 
-  const passwordMatches = await bcrypt.compare(password, user.password);
+  const { password: passwordHash, ...userWithoutPassword } = user;
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
-  delete user.password;
+  const passwordMatches = await bcrypt.compare(password, passwordHash);
 
   if (passwordMatches === false) {
     return false;
   }
 
-  return user;
+  return userWithoutPassword;
 };

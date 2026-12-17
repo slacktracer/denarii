@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_FROM_ACCOUNT,
@@ -10,7 +12,7 @@ import { print } from "../../../objects/print.js";
 
 const { createTransfer } = transfers;
 
-export const postTransfer = async (request, response) => {
+export const postTransfer = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const {
