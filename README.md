@@ -22,6 +22,7 @@ All endpoints (except authentication and user creation) require an active sessio
 ## Prerequisites
 
 - Node.js (managed via nvm)
+- pnpm (pinned in `packageManager`; `corepack enable` installs that version)
 - PostgreSQL
 - Redis
 - Docker (for running tests — PostgreSQL and Redis run in containers)
@@ -31,7 +32,7 @@ All endpoints (except authentication and user creation) require an active sessio
 1. Install dependencies from the root:
 
 ```sh
-npm install
+pnpm install
 ```
 
 This installs dependencies for `./`, `./main/` and `./tests/`.
@@ -47,7 +48,7 @@ You will need to set the PostgreSQL connection details (`PGHOST`, `PGUSER`, `PGD
 3. Apply database migrations:
 
 ```sh
-npm run apply-migrations
+pnpm run apply-migrations
 ```
 
 ## Local development
@@ -57,7 +58,7 @@ Run the server locally. It connects to the remote PostgreSQL and Redis on Render
 Your current public IP must be in the inbound allowlist of both the Render Postgres and Redis instances. Add or refresh it in each provider's dashboard when you see `Client IP address is not in the allowlist.` (Redis) or a connection refusal (Postgres).
 
 ```sh
-npm start
+pnpm start
 ```
 
 This runs nodemon, which watches for `.ts` and `.json` changes, recompiles, and restarts the server on port 2099 with the Node.js debugger enabled (`--inspect`).
@@ -69,14 +70,14 @@ Point the frontend at `http://localhost:2099` (see [capim's README](https://gith
 Start the development server (with nodemon):
 
 ```sh
-npm start
+pnpm start
 ```
 
 Or compile and execute the built version:
 
 ```sh
-npm run build
-npm run execute
+pnpm run build
+pnpm run execute
 ```
 
 The server listens on the port defined in `PORT` (default 2099). A health check is available at the `HEALTH_CHECK_ENDPOINT` path (default `/healthz`).
@@ -88,7 +89,7 @@ The test suite runs integration tests against real PostgreSQL and Redis instance
 From the root:
 
 ```sh
-npm test
+pnpm test
 ```
 
 This compiles the main project and then runs the tests. Under the hood, the test runner:
@@ -104,15 +105,15 @@ The tests cover all resource endpoints (accounts, operations, transfers, categor
 ## Build
 
 ```sh
-npm run build
+pnpm run build
 ```
 
-This copies source and Prisma files into `build/`, installs production dependencies, compiles TypeScript, and removes the `.ts` source files.
+This copies source and Prisma files into `build/`, installs the dependencies from a lockfile derived from the workspace lockfile, compiles TypeScript, prunes the tree to production-only, and removes the `.ts` source files.
 
 ## Deploy
 
 ```sh
-npm run deploy
+pnpm run deploy
 ```
 
 This bumps the prerelease version (e.g. `v1.0.0-build.6`) across all three `package.json` files (root, `main/`, and `tests/`), commits it, and pushes the tag. The tag triggers a CircleCI pipeline that lints, runs integration tests, and if everything passes, deploys to Render via a webhook. No local build step is needed.
@@ -164,15 +165,14 @@ Common patterns:
 
 | Script | Purpose |
 |--------|---------|
-| `install` | Installs dependencies for both `main/` and `tests/` |
 | `start` | Starts the dev server via nodemon |
 | `build` | Builds the production bundle into `build/` |
 | `execute` / `x` | Runs the built production bundle |
 | `test` | Compiles main and runs the integration test suite |
 | `lint` | Runs ESLint with auto-fix on both main and tests |
 | `lint-staged` | Runs linters on staged files only. Called by the husky pre-commit hook |
-| `prepare` | Sets up husky git hooks. Runs automatically after `npm install` |
-| `clear` | Removes all `node_modules` and verifies npm cache |
+| `prepare` | Sets up husky git hooks. Runs automatically after `pnpm install` |
+| `clear` | Removes all `node_modules` directories |
 | `deploy` | Bumps the prerelease version and pushes the tag to trigger CI |
 | `version` | Lifecycle hook: propagates the bumped version to `main/` and `tests/` package.json files |
 | `apply-migrations` | Applies Prisma migrations against the built schema |
