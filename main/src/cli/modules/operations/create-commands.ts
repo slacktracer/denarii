@@ -34,8 +34,9 @@ export const createCommands = ({ program }: { program: Command }) => {
 
   operationsCommand
     .command("delete")
+    .requiredOption("--operationID <id>")
     .requiredOption("--userID <id>")
-    .action(async (options: { operationID?: string; userID: string }) => {
+    .action(async (options: { operationID: string; userID: string }) => {
       const { operationID, userID } = options;
 
       await deleteOperation({ operationID, userID });
@@ -45,38 +46,33 @@ export const createCommands = ({ program }: { program: Command }) => {
 
   operationsCommand
     .command("read")
-    .option("--id <id>")
+    .option("--operationID <id>")
     .requiredOption("--userID <id>")
-    .action(
-      async (options: {
-        id?: string;
-        operationID?: string;
-        userID: string;
-      }) => {
-        const { operationID, userID } = options;
+    .action(async (options: { operationID?: string; userID: string }) => {
+      const { operationID, userID } = options;
 
-        if (operationID) {
-          const operation = await readOperation({ operationID, userID });
+      if (operationID) {
+        const operation = await readOperation({ operationID, userID });
 
-          print.info(operation);
+        print.info(operation);
 
-          return;
-        }
+        return;
+      }
 
-        const operations = await readOperations({ datetimeRange: [], userID });
+      const operations = await readOperations({ datetimeRange: [], userID });
 
-        print.table(operations);
-      },
-    );
+      print.table(operations);
+    });
 
   operationsCommand
     .command("update")
     .requiredOption("-d, --data <data>")
+    .requiredOption("--operationID <id>")
     .requiredOption("--userID <id>")
     .action(
       async (options: {
         data: string;
-        operationID?: string;
+        operationID: string;
         userID: string;
       }) => {
         const { operationID, userID } = options;

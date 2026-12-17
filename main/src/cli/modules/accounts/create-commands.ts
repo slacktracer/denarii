@@ -67,9 +67,10 @@ export const createCommands = ({ program }: { program: Command }) => {
   accountsCommand
     .command("update")
     .requiredOption("-d, --data <data>")
+    .requiredOption("--accountID <id>")
     .requiredOption("--userID <id>")
     .action(
-      async (options: { accountID?: string; data: string; userID: string }) => {
+      async (options: { accountID: string; data: string; userID: string }) => {
         const { accountID, userID } = options;
 
         const data = JSON.parse(options.data);

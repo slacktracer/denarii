@@ -32,8 +32,8 @@ export const createCommands = ({ program }: { program: Command }) => {
 
   usersCommand
     .command("read")
-    .option("--id <id>")
-    .action(async (options: { id?: string; userID?: string }) => {
+    .option("--userID <id>")
+    .action(async (options: { userID?: string }) => {
       const { userID } = options;
 
       if (userID) {
