@@ -1,6 +1,10 @@
+import type { readTransferParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
-export const readTransfer = async ({ transferID, userID }) => {
+export const readTransfer = async ({
+  transferID,
+  userID,
+}: readTransferParameter) => {
   const transfer = await db.transfer.findUnique({
     include: {
       fromAccount: {

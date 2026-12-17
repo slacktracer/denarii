@@ -1,6 +1,11 @@
+import type { updateOperationParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
-export const updateOperation = async ({ operationID, data, userID }) => {
+export const updateOperation = async ({
+  operationID,
+  data,
+  userID,
+}: updateOperationParameter) => {
   const { ...update } = data;
 
   const updatedOperation = await db.operation.update({

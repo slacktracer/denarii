@@ -1,6 +1,12 @@
 import { db } from "../../connect.js";
 
-export const readTransfers = async ({ datetimeRange, userID }) => {
+export const readTransfers = async ({
+  datetimeRange,
+  userID,
+}: {
+  datetimeRange: (Date | undefined)[];
+  userID: string;
+}) => {
   const [from, to] = datetimeRange;
 
   const transfers = await db.transfer.findMany({
@@ -20,8 +26,8 @@ export const readTransfers = async ({ datetimeRange, userID }) => {
     },
     where: {
       at: {
-        gte: from,
-        lte: to,
+        ...(from !== undefined && { gte: from }),
+        ...(to !== undefined && { lte: to }),
       },
       deleted: false,
       userID,

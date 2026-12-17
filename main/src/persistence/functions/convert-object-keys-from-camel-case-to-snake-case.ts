@@ -1,4 +1,6 @@
-export const convertObjectKeysFromCamelCaseToSnakeCase = (object) => {
+export const convertObjectKeysFromCamelCaseToSnakeCase = (
+  object: Record<string, unknown>,
+) => {
   const o = { ...object };
 
   const keys = Object.keys(o);

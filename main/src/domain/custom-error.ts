@@ -1,7 +1,10 @@
 export class CustomError extends Error {
-  public data;
+  public data: { id: symbol };
 
-  constructor(data, ...params) {
+  constructor(
+    data: { id: symbol },
+    ...params: ConstructorParameters<typeof Error>
+  ) {
     super(...params);
 
     if (Error.captureStackTrace) {

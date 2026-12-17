@@ -1,12 +1,13 @@
 import bcrypt from "bcrypt";
 
+import type { updateUserParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
-export const updateUser = async ({ data }) => {
-  const { userID, password, ...update } = data;
+export const updateUser = async ({ data }: updateUserParameter) => {
+  const { userID, ...update } = data;
 
-  if (password !== undefined) {
-    const hashedPassword = await bcrypt.hash(password, 10);
+  if (update.password !== undefined) {
+    const hashedPassword = await bcrypt.hash(update.password, 10);
 
     update.password = hashedPassword;
   }

@@ -1,4 +1,7 @@
-export const tryCatch = async (asyncFunction, ...parameters) => {
+export const tryCatch = async <TArgs extends unknown[], TResult>(
+  asyncFunction: (...args: TArgs) => Promise<TResult>,
+  ...parameters: TArgs
+): Promise<TResult | Error> => {
   try {
     const result = await asyncFunction(...parameters);
 

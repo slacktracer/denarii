@@ -1,4 +1,7 @@
+import type { doesAccountExistsParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
-export const doesAccountExists = ({ accountID, userID }) =>
-  db.account.exists({ accountID, userID });
+export const doesAccountExists = ({
+  accountID,
+  userID,
+}: doesAccountExistsParameter) => db.account.exists({ accountID, userID });
