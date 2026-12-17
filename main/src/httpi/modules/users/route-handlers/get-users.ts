@@ -4,7 +4,7 @@ import { users } from "../../../../domain/domain.js";
 
 const { readUsers } = users;
 
-export const getUsers = async (request: Request, response: Response) => {
+export const getUsers = async (_request: Request, response: Response) => {
   const users = await readUsers();
 
   response.json(users);
