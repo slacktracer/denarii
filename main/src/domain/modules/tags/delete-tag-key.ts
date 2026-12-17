@@ -1,8 +1,12 @@
 import { tags } from "../../../persistence/persistence.js";
+import type { deleteTagKeyParameter } from "../../../types.js";
 import { CustomError } from "../../custom-error.js";
 import { NO_SUCH_TAG_KEY } from "../../data/errors.js";
 
-export const deleteTagKey = async ({ tagKeyID, userID }) => {
+export const deleteTagKey = async ({
+  tagKeyID,
+  userID,
+}: deleteTagKeyParameter) => {
   const tagKey = await tags.readTagKey({ tagKeyID, userID });
 
   const noSuchTagKey = tagKey ?? true;

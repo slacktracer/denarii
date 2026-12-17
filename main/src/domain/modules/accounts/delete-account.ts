@@ -1,4 +1,5 @@
 import { accounts } from "../../../persistence/persistence.js";
+import type { deleteAccountParameter } from "../../../types.js";
 import { CustomError } from "../../custom-error.js";
 import {
   ACCOUNT_HAS_OPERATION,
@@ -6,7 +7,10 @@ import {
   NO_SUCH_ACCOUNT,
 } from "../../data/errors.js";
 
-export const deleteAccount = async ({ accountID, userID }) => {
+export const deleteAccount = async ({
+  accountID,
+  userID,
+}: deleteAccountParameter) => {
   const account = await accounts.readAccount({ accountID, userID });
 
   const noSuchAccount = account ?? true;

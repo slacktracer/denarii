@@ -6,6 +6,10 @@ export const validateTransferRelatedEntities = async ({
   fromAccountID,
   toAccountID,
   userID,
+}: {
+  fromAccountID?: string | undefined;
+  toAccountID?: string | undefined;
+  userID: string;
 }) => {
   if (fromAccountID) {
     const accountExists = await accounts.doesAccountExists({

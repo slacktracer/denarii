@@ -1,8 +1,9 @@
 import { randomUUID } from "crypto";
 
+import type { createTransferParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
-export const createTransfer = ({ data, userID }) => {
+export const createTransfer = ({ data, userID }: createTransferParameter) => {
   const {
     amount,
     at,

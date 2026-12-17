@@ -6,6 +6,10 @@ export const validateOperationRelatedEntities = async ({
   accountID,
   categoryID,
   userID,
+}: {
+  accountID?: string | undefined;
+  categoryID?: string | undefined;
+  userID: string;
 }) => {
   if (accountID) {
     const accountExists = await accounts.doesAccountExists({
