@@ -1,6 +1,12 @@
+import type { NextFunction, Request, Response } from "express";
+
 import { print } from "../../../objects/print.js";
 
-export const isSessionSet = (request, response, next) => {
+export const isSessionSet = (
+  request: Request,
+  response: Response,
+  next: NextFunction,
+) => {
   if (request.session.user === undefined) {
     response.clearCookie("secret").clearCookie("connect.sid").status(401).end();
 

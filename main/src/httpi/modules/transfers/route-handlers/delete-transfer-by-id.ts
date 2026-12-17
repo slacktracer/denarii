@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_TRANSFER,
@@ -9,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteTransfer } = transfers;
 
-export const deleteTransferByID = async (request, response) => {
+export const deleteTransferByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { transferID } = request.params;

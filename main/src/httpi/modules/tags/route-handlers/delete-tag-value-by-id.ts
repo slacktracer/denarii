@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   NO_SUCH_TAG_VALUE,
@@ -9,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteTagValue } = tags;
 
-export const deleteTagValueByID = async (request, response) => {
+export const deleteTagValueByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { tagValueID } = request.params;

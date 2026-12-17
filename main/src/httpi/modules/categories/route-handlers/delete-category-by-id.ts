@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   categories,
   CustomError,
@@ -9,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteCategory } = categories;
 
-export const deleteCategoryByID = async (request, response) => {
+export const deleteCategoryByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { categoryID } = request.params;

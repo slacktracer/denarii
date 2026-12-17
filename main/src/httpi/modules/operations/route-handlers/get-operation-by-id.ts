@@ -1,8 +1,13 @@
+import type { Request, Response } from "express";
+
 import { operations } from "../../../../domain/domain.js";
 
 const { readOperation } = operations;
 
-export const getOperationByID = async (request, response) => {
+export const getOperationByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { operationID } = request.params;

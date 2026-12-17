@@ -1,9 +1,11 @@
+import type { Request, Response } from "express";
+
 import { accounts } from "../../../../domain/domain.js";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.js";
 
 const { updateAccount } = accounts;
 
-export const patchAccount = async (request, response) => {
+export const patchAccount = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { accountID } = request.params;

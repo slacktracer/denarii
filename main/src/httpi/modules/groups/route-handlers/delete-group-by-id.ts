@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   CustomError,
   groups,
@@ -9,7 +11,7 @@ import { print } from "../../../objects/print.js";
 
 const { deleteGroup } = groups;
 
-export const deleteGroupByID = async (request, response) => {
+export const deleteGroupByID = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { groupID } = request.params;

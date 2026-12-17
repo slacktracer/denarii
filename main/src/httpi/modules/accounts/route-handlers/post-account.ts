@@ -1,8 +1,10 @@
+import type { Request, Response } from "express";
+
 import { accounts } from "../../../../domain/domain.js";
 
 const { createAccount } = accounts;
 
-export const postAccount = async (request, response) => {
+export const postAccount = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { initialAmount, name } = request.body;

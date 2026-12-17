@@ -1,9 +1,11 @@
+import type { Request, Response } from "express";
+
 import { groups } from "../../../../domain/domain.js";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.js";
 
 const { updateGroup } = groups;
 
-export const patchGroup = async (request, response) => {
+export const patchGroup = async (request: Request, response: Response) => {
   const { userID } = request.session.user;
 
   const { groupID } = request.params;

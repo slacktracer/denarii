@@ -1,5 +1,6 @@
 import expressSession from "express-session";
 
+import type { sessionUser } from "../types.js";
 import { createExpressApplication } from "./create-express-application.js";
 import { createRouter as createAccountsRouter } from "./modules/accounts/create-router.js";
 import { createRouter as createAuthenticationRouter } from "./modules/authentication/create-router.js";
@@ -13,6 +14,16 @@ import { createRouter as createTransfersRouter } from "./modules/transfers/creat
 import { createRouter as createUsersRouter } from "./modules/users/create-router.js";
 import { sessionStore } from "./session-store.js";
 
+declare module "express-session" {
+  interface SessionData {
+    user: sessionUser;
+  }
+
+  interface Session {
+    user: sessionUser;
+  }
+}
+
 export const expressApplication = await createExpressApplication();
 
 expressApplication.use(
@@ -22,9 +33,8 @@ expressApplication.use(
     },
     resave: false,
     saveUninitialized: false,
-    secret: process.env.SESSION_SECRET,
+    secret: process.env.SESSION_SECRET ?? "",
     store: sessionStore,
-    ttl: process.env.DEFAULT_SESSION_DURATION_IN_SECONDS,
   }),
 );
 

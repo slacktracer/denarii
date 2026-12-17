@@ -1,3 +1,5 @@
+import type { Request, Response } from "express";
+
 import {
   ACCOUNT_HAS_OPERATION,
   ACCOUNT_HAS_TRANSFER,
@@ -11,7 +13,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteAccount } = accounts;
 
-export const deleteAccountByID = async (request, response) => {
+export const deleteAccountByID = async (
+  request: Request,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { accountID } = request.params;
