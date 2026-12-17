@@ -44,13 +44,13 @@
   "main": "build/main.js",
   "name": "denarii",
   "scripts": {
-    "c": "npm run compile",
+    "c": "pnpm run compile",
     "compile": "tsc",
     "compile-on-ci": "tsc",
     "check-types": "tsc --noEmit --project ./tsconfig.json",
     "cli": "node --require dotenv/config src/cli/cli.js",
     "decompile": "tsc --build --clean",
-    "d": "npm run decompile",
+    "d": "pnpm run decompile",
     "execute": "node --inspect --require dotenv/config src/main.js",
     "format": "prettier --write .",
     "format-check": "prettier --check .",
@@ -60,7 +60,7 @@
     "postcompile": "node tools/postcompile.js",
     "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
     "start": "nodemon",
-    "x": "npm run execute"
+    "x": "pnpm run execute"
   },
   "type": "module",
   "version": "1.0.0-build.14"
