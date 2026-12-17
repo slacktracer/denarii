@@ -16,6 +16,7 @@ jobs:
 #          paths:
 #            - node_modules
       - run: npm run lint
+      - run: npm run verify
 
   test:
     docker:
