@@ -7,12 +7,17 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { CreateCategoryBody } from "../../../../types.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { createCategory } = categories;
 
-export const postCategory = async (request: Request, response: Response) => {
-  const { userID } = request.session.user;
+export const postCategory = async (
+  request: Request<Record<string, string>, unknown, CreateCategoryBody>,
+  response: Response,
+) => {
+  const { userID } = getSessionUser({ request });
 
   const { groupID, name } = request.body;
 

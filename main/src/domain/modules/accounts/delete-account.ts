@@ -1,5 +1,5 @@
 import { accounts } from "../../../persistence/persistence.ts";
-import type { deleteAccountParameter } from "../../../types.ts";
+import type { DeleteAccountInput } from "../../../types.ts";
 import { CustomError } from "../../custom-error.ts";
 import {
   ACCOUNT_HAS_OPERATION,
@@ -10,7 +10,7 @@ import {
 export const deleteAccount = async ({
   accountID,
   userID,
-}: deleteAccountParameter) => {
+}: DeleteAccountInput) => {
   const account = await accounts.readAccount({ accountID, userID });
 
   if (account === null) {

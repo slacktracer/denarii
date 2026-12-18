@@ -1,12 +1,9 @@
 import { randomUUID } from "crypto";
 
-import type { createCategoryParameter } from "../../../types.ts";
+import type { CreateCategoryInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const createCategory = async ({
-  data,
-  userID,
-}: createCategoryParameter) => {
+export const createCategory = async ({ data, userID }: CreateCategoryInput) => {
   const { groupID, name } = data;
 
   const createdCategory = db.category.create({

@@ -1,31 +1,41 @@
-export type accountHasOperationParameter = {
+import type { Request } from "express";
+
+export type AccountHasOperationInput = {
   accountID: string;
 };
 
-export type accountHasTransferParameter = {
+export type AccountHasTransferInput = {
   accountID: string;
 };
 
-export type calculateBalancesParameter = {
+export type CalculateBalancesInput = {
   userID: string;
 };
 
-export type createAccountParameter = {
+export type CreateAccountBody = CreateAccountInput["data"];
+
+export type CreateAccountInput = {
   data: { initialAmount: number; name: string };
   userID: string;
 };
 
-export type createCategoryParameter = {
+export type CreateCategoryBody = CreateCategoryInput["data"];
+
+export type CreateCategoryInput = {
   data: { groupID: string; name: string };
   userID: string;
 };
 
-export type createGroupParameter = {
+export type CreateGroupBody = CreateGroupInput["data"];
+
+export type CreateGroupInput = {
   data: { name: string };
   userID: string;
 };
 
-export type createOperationParameter = {
+export type CreateOperationBody = CreateOperationInput["data"];
+
+export type CreateOperationInput = {
   data: {
     accountID: string;
     amount: number;
@@ -36,24 +46,30 @@ export type createOperationParameter = {
     comments: string;
     confirmed: boolean;
     createdAtTimezone: string;
-    operationID: string;
+    operationID?: string | undefined;
     type: string;
     unitCount: number;
   };
   userID: string;
 };
 
-export type createTagKeyParameter = {
+export type CreateTagKeyBody = CreateTagKeyInput["data"];
+
+export type CreateTagKeyInput = {
   data: { name: string };
   userID: string;
 };
 
-export type createTagValueParameter = {
+export type CreateTagValueBody = CreateTagValueInput["data"];
+
+export type CreateTagValueInput = {
   data: { name: string };
   userID: string;
 };
 
-export type createTransferParameter = {
+export type CreateTransferBody = CreateTransferInput["data"];
+
+export type CreateTransferInput = {
   data: {
     amount: number;
     at: Date;
@@ -63,12 +79,14 @@ export type createTransferParameter = {
     createdAtTimezone: string;
     fromAccountID: string;
     toAccountID: string;
-    transferID: string;
+    transferID?: string | undefined;
   };
   userID: string;
 };
 
-export type createUserParameter = {
+export type CreateUserBody = CreateUserInput["data"];
+
+export type CreateUserInput = {
   data: {
     email: string;
     password: string;
@@ -76,141 +94,168 @@ export type createUserParameter = {
   };
 };
 
-export type deleteAccountParameter = {
+export type DefinedEntries<T> = {
+  [K in keyof T]?: Exclude<T[K], undefined>;
+};
+
+export type DeleteAccountInput = {
   accountID: string;
   userID: string;
 };
 
-export type deleteCategoryParameter = {
+export type DeleteCategoryInput = {
   categoryID: string;
   userID: string;
 };
 
-export type deleteGroupParameter = {
+export type DeleteGroupInput = {
   groupID: string;
   userID: string;
 };
 
-export type deleteOperationParameter = {
+export type DeleteOperationInput = {
   operationID: string;
   userID: string;
 };
 
-export type deleteTagKeyParameter = {
+export type DeleteTagKeyInput = {
   tagKeyID: string;
   userID: string;
 };
 
-export type deleteTagValueParameter = {
+export type DeleteTagValueInput = {
   tagValueID: string;
   userID: string;
 };
 
-export type deleteTransferParameter = {
+export type DeleteTransferInput = {
   transferID: string;
   userID: string;
 };
 
-export type deleteUserParameter = {
+export type DeleteUserInput = {
   userID: string;
 };
 
-export type doesAccountExistsParameter = {
+export type DoesAccountExistsInput = {
   accountID: string;
   userID: string;
 };
 
-export type doesCategoryExistsParameter = {
+export type DoesCategoryExistsInput = {
   categoryID: string;
   userID: string;
 };
 
-export type doesGroupExistsParameter = {
+export type DoesGroupExistsInput = {
   groupID: string;
   userID: string;
 };
 
-export type loginParameter = {
+export type FilterOutUndefinedEntriesInput<T> = {
+  object: T;
+};
+
+export type GetSessionUserInput = {
+  request: Request;
+};
+
+export type ItemsSumBySomePropertyInput = {
+  list: ({ amount: number } & Record<string, string | number>)[];
+  property: string;
+};
+
+export type LoginInput = {
   password: string;
   username: string;
 };
 
-export type readAccountParameter = {
+export type ReadAccountInput = {
   accountID: string;
   userID: string;
 };
 
-export type readAccountsParameter = {
+export type ReadAccountsInput = {
   userID: string;
 };
 
-export type readCategoryParameter = {
+export type ReadCategoriesInput = {
+  userID: string;
+};
+
+export type ReadCategoryInput = {
   categoryID: string;
   userID: string;
 };
 
-export type readCategoriesParameter = {
-  userID: string;
-};
-
-export type readGroupParameter = {
+export type ReadGroupInput = {
   groupID: string;
   userID: string;
 };
 
-export type readGroupsParameter = {
+export type ReadGroupsInput = {
   userID: string;
 };
 
-export type readOperationParameter = {
+export type ReadOperationInput = {
   operationID: string;
   userID: string;
 };
 
-export type readOperationsParameter = {
-  from: unknown;
-  to: unknown;
+export type ReadOperationsInput = {
+  datetimeRange: (Date | undefined)[];
   userID: string;
 };
 
-export type readTagKeyParameter = {
+export type ReadOperationsQueryInput = {
+  from: string | undefined;
+  to: string | undefined;
+  userID: string;
+};
+
+export type ReadTagKeyInput = {
   tagKeyID: string;
   userID: string;
 };
 
-export type readTagKeysParameter = {
+export type ReadTagKeysInput = {
   userID: string;
 };
 
-export type readTagValueParameter = {
+export type ReadTagValueInput = {
   tagValueID: string;
   userID: string;
 };
 
-export type readTagValuesParameter = {
+export type ReadTagValuesInput = {
   userID: string;
 };
 
-export type readTransferParameter = {
+export type ReadTransferInput = {
   transferID: string;
   userID: string;
 };
 
-export type readTransfersParameter = {
-  from: unknown;
-  to: unknown;
+export type ReadTransfersInput = {
+  datetimeRange: (Date | undefined)[];
   userID: string;
 };
 
-export type readUserParameter = {
+export type ReadTransfersQueryInput = {
+  from: string | undefined;
+  to: string | undefined;
   userID: string;
 };
 
-export type readUserByUsernameParameter = {
+export type ReadUserByUsernameInput = {
   username: string;
 };
 
-export type sessionUser = {
+export type ReadUserInput = {
+  userID: string;
+};
+
+export type SessionUser = {
   createdAt: Date;
   createdAtTimezone: string;
   deleted: boolean;
@@ -222,25 +267,33 @@ export type sessionUser = {
   username: string;
 };
 
-export type updateAccountParameter = {
+export type UpdateAccountBody = UpdateAccountInput["data"];
+
+export type UpdateAccountInput = {
   accountID: string;
   data: { initialAmount?: number; name?: string };
   userID: string;
 };
 
-export type updateCategoryParameter = {
+export type UpdateCategoryBody = UpdateCategoryInput["data"];
+
+export type UpdateCategoryInput = {
   categoryID: string;
   data: { groupID?: string; name?: string };
   userID: string;
 };
 
-export type updateGroupParameter = {
+export type UpdateGroupBody = UpdateGroupInput["data"];
+
+export type UpdateGroupInput = {
   data: { name?: string };
   groupID: string;
   userID: string;
 };
 
-export type updateOperationParameter = {
+export type UpdateOperationBody = UpdateOperationInput["data"];
+
+export type UpdateOperationInput = {
   data: {
     accountID?: string;
     amount?: number;
@@ -260,19 +313,25 @@ export type updateOperationParameter = {
   userID: string;
 };
 
-export type updateTagKeyParameter = {
+export type UpdateTagKeyBody = UpdateTagKeyInput["data"];
+
+export type UpdateTagKeyInput = {
   data: { name?: string };
   tagKeyID: string;
   userID: string;
 };
 
-export type updateTagValueParameter = {
+export type UpdateTagValueBody = UpdateTagValueInput["data"];
+
+export type UpdateTagValueInput = {
   data: { name?: string };
   tagValueID: string;
   userID: string;
 };
 
-export type updateTransferParameter = {
+export type UpdateTransferBody = UpdateTransferInput["data"];
+
+export type UpdateTransferInput = {
   data: {
     amount?: number;
     at?: Date;
@@ -289,11 +348,30 @@ export type updateTransferParameter = {
   userID: string;
 };
 
-export type updateUserParameter = {
+export type UpdateUserBody = Omit<UpdateUserInput["data"], "userID">;
+
+export type UpdateUserInput = {
   data: {
     email?: string;
     password?: string;
     userID: string;
     username?: string;
   };
+};
+
+export type ValidateCategoryRelatedEntitiesInput = {
+  groupID?: string | undefined;
+  userID: string;
+};
+
+export type ValidateOperationRelatedEntitiesInput = {
+  accountID?: string | undefined;
+  categoryID?: string | undefined;
+  userID: string;
+};
+
+export type ValidateTransferRelatedEntitiesInput = {
+  fromAccountID?: string | undefined;
+  toAccountID?: string | undefined;
+  userID: string;
 };

@@ -1,9 +1,9 @@
 import bcrypt from "bcrypt";
 
-import type { updateUserParameter } from "../../../types.ts";
+import type { UpdateUserInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const updateUser = async ({ data }: updateUserParameter) => {
+export const updateUser = async ({ data }: UpdateUserInput) => {
   const { userID, ...update } = data;
 
   if (update.password !== undefined) {

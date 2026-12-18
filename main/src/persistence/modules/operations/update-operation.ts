@@ -1,11 +1,11 @@
-import type { updateOperationParameter } from "../../../types.ts";
+import type { UpdateOperationInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const updateOperation = async ({
   operationID,
   data,
   userID,
-}: updateOperationParameter) => {
+}: UpdateOperationInput) => {
   const { ...update } = data;
 
   const updatedOperation = await db.operation.update({

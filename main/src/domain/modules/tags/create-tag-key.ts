@@ -1,7 +1,7 @@
 import { tags } from "../../../persistence/persistence.ts";
-import type { createTagKeyParameter } from "../../../types.ts";
+import type { CreateTagKeyInput } from "../../../types.ts";
 
-export const createTagKey = ({ data, userID }: createTagKeyParameter) =>
+export const createTagKey = ({ data, userID }: CreateTagKeyInput) =>
   tags.createTagKey({
     data,
     userID,

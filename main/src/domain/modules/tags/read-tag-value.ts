@@ -1,5 +1,5 @@
 import { tags } from "../../../persistence/persistence.ts";
-import type { readTagValueParameter } from "../../../types.ts";
+import type { ReadTagValueInput } from "../../../types.ts";
 
-export const readTagValue = ({ tagValueID, userID }: readTagValueParameter) =>
+export const readTagValue = ({ tagValueID, userID }: ReadTagValueInput) =>
   tags.readTagValue({ tagValueID, userID });

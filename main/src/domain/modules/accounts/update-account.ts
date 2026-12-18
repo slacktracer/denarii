@@ -1,11 +1,11 @@
 import { accounts } from "../../../persistence/persistence.ts";
-import type { updateAccountParameter } from "../../../types.ts";
+import type { UpdateAccountInput } from "../../../types.ts";
 
 export const updateAccount = ({
   accountID,
   data,
   userID,
-}: updateAccountParameter) =>
+}: UpdateAccountInput) =>
   accounts.updateAccount({
     accountID,
     data,

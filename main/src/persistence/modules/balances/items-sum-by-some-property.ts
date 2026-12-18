@@ -1,10 +1,9 @@
+import type { ItemsSumBySomePropertyInput } from "../../../types.ts";
+
 export const itemsSumBySomeProperty = ({
   list,
   property,
-}: {
-  list: ({ amount: number } & Record<string, string | number>)[];
-  property: string;
-}) =>
+}: ItemsSumBySomePropertyInput) =>
   list.reduce<Record<string, number>>((reduction, item) => {
     const key = item[property];
 

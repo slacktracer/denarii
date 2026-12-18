@@ -1,12 +1,10 @@
+import type { ReadTransfersInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readTransfers = async ({
   datetimeRange,
   userID,
-}: {
-  datetimeRange: (Date | undefined)[];
-  userID: string;
-}) => {
+}: ReadTransfersInput) => {
   const [from, to] = datetimeRange;
 
   const transfers = await db.transfer.findMany({

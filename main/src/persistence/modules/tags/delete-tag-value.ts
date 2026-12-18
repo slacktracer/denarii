@@ -1,10 +1,10 @@
-import type { deleteTagValueParameter } from "../../../types.ts";
+import type { DeleteTagValueInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const deleteTagValue = async ({
   tagValueID,
   userID,
-}: deleteTagValueParameter) => {
+}: DeleteTagValueInput) => {
   const result = await db.tagValue.update({
     data: { deleted: true },
     where: {

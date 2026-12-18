@@ -1,7 +1,7 @@
-import type { readCategoriesParameter } from "../../../types.ts";
+import type { ReadCategoriesInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const readCategories = async ({ userID }: readCategoriesParameter) => {
+export const readCategories = async ({ userID }: ReadCategoriesInput) => {
   const categories = await db.category.findMany({
     include: {
       group: {

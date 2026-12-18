@@ -7,6 +7,7 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { deleteTransfer } = transfers;
@@ -15,7 +16,7 @@ export const deleteTransferByID = async (
   request: Request<{ transferID: string }>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { transferID } = request.params;
 

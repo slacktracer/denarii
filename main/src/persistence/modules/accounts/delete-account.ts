@@ -1,10 +1,10 @@
-import type { deleteAccountParameter } from "../../../types.ts";
+import type { DeleteAccountInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const deleteAccount = async ({
   accountID,
   userID,
-}: deleteAccountParameter) => {
+}: DeleteAccountInput) => {
   const result = await db.account.update({
     data: {
       deleted: true,

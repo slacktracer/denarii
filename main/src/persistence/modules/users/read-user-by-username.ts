@@ -1,9 +1,9 @@
-import type { readUserByUsernameParameter } from "../../../types.ts";
+import type { ReadUserByUsernameInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readUserByUsername = async ({
   username,
-}: readUserByUsernameParameter) => {
+}: ReadUserByUsernameInput) => {
   const user = await db.user.findUnique({ where: { username } });
 
   return user;

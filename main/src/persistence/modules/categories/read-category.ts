@@ -1,10 +1,10 @@
-import type { readCategoryParameter } from "../../../types.ts";
+import type { ReadCategoryInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readCategory = async ({
   categoryID,
   userID,
-}: readCategoryParameter) => {
+}: ReadCategoryInput) => {
   const category = await db.category.findFirst({
     where: {
       categoryID,

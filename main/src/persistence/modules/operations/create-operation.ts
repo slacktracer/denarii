@@ -1,9 +1,9 @@
 import { randomUUID } from "crypto";
 
-import type { createOperationParameter } from "../../../types.ts";
+import type { CreateOperationInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const createOperation = ({ data, userID }: createOperationParameter) => {
+export const createOperation = ({ data, userID }: CreateOperationInput) => {
   const {
     accountID,
     amount,

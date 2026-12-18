@@ -1,12 +1,12 @@
 import { operations } from "../../../persistence/persistence.ts";
-import type { deleteOperationParameter } from "../../../types.ts";
+import type { DeleteOperationInput } from "../../../types.ts";
 import { CustomError } from "../../custom-error.ts";
 import { NO_SUCH_OPERATION } from "../../data/errors.ts";
 
 export const deleteOperation = async ({
   operationID,
   userID,
-}: deleteOperationParameter) => {
+}: DeleteOperationInput) => {
   const operation = await operations.readOperation({ operationID, userID });
 
   if (operation === null) {

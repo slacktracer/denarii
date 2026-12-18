@@ -1,10 +1,10 @@
-import type { readTransferParameter } from "../../../types.ts";
+import type { ReadTransferInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readTransfer = async ({
   transferID,
   userID,
-}: readTransferParameter) => {
+}: ReadTransferInput) => {
   const transfer = await db.transfer.findUnique({
     include: {
       fromAccount: {

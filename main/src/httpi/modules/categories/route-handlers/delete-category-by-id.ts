@@ -7,6 +7,7 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { deleteCategory } = categories;
@@ -15,7 +16,7 @@ export const deleteCategoryByID = async (
   request: Request<{ categoryID: string }>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { categoryID } = request.params;
 

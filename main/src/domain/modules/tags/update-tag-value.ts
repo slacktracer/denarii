@@ -1,11 +1,11 @@
 import { tags } from "../../../persistence/persistence.ts";
-import type { updateTagValueParameter } from "../../../types.ts";
+import type { UpdateTagValueInput } from "../../../types.ts";
 
 export const updateTagValue = ({
   tagValueID,
   data,
   userID,
-}: updateTagValueParameter) =>
+}: UpdateTagValueInput) =>
   tags.updateTagValue({
     tagValueID,
     data,

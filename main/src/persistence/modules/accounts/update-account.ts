@@ -1,11 +1,11 @@
-import type { updateAccountParameter } from "../../../types.ts";
+import type { UpdateAccountInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const updateAccount = async ({
   accountID,
   data,
   userID,
-}: updateAccountParameter) => {
+}: UpdateAccountInput) => {
   const { ...update } = data;
 
   const updatedAccount = await db.account.update({

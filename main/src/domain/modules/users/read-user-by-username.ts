@@ -1,5 +1,5 @@
 import { users } from "../../../persistence/persistence.ts";
-import type { readUserByUsernameParameter } from "../../../types.ts";
+import type { ReadUserByUsernameInput } from "../../../types.ts";
 
-export const readUserByUsername = ({ username }: readUserByUsernameParameter) =>
+export const readUserByUsername = ({ username }: ReadUserByUsernameInput) =>
   users.readUserByUsername({ username });

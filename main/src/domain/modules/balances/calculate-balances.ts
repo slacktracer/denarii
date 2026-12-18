@@ -1,5 +1,5 @@
 import { balances } from "../../../persistence/persistence.ts";
-import type { calculateBalancesParameter } from "../../../types.ts";
+import type { CalculateBalancesInput } from "../../../types.ts";
 
-export const calculateBalances = ({ userID }: calculateBalancesParameter) =>
+export const calculateBalances = ({ userID }: CalculateBalancesInput) =>
   balances.calculateBalances({ userID });

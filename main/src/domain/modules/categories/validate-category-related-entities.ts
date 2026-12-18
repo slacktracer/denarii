@@ -1,14 +1,12 @@
 import { groups } from "../../../persistence/persistence.ts";
+import type { ValidateCategoryRelatedEntitiesInput } from "../../../types.ts";
 import { CustomError } from "../../custom-error.ts";
 import { NO_SUCH_GROUP } from "../../data/errors.ts";
 
 export const validateCategoryRelatedEntities = async ({
   groupID,
   userID,
-}: {
-  groupID?: string | undefined;
-  userID: string;
-}) => {
+}: ValidateCategoryRelatedEntitiesInput) => {
   if (groupID) {
     const groupExists = await groups.doesGroupExists({
       groupID,

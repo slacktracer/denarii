@@ -1,12 +1,12 @@
 import { categories } from "../../../persistence/persistence.ts";
-import type { updateCategoryParameter } from "../../../types.ts";
+import type { UpdateCategoryInput } from "../../../types.ts";
 import { validateCategoryRelatedEntities } from "./validate-category-related-entities.ts";
 
 export const updateCategory = async ({
   categoryID,
   data,
   userID,
-}: updateCategoryParameter) => {
+}: UpdateCategoryInput) => {
   const { groupID } = data;
 
   await validateCategoryRelatedEntities({ groupID, userID });

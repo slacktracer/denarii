@@ -1,10 +1,10 @@
-import type { readOperationParameter } from "../../../types.ts";
+import type { ReadOperationInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readOperation = async ({
   operationID,
   userID,
-}: readOperationParameter) => {
+}: ReadOperationInput) => {
   const operation = await db.operation.findUnique({
     include: {
       account: {
