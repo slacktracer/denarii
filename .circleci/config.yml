@@ -3,7 +3,7 @@ version: 2.1
 jobs:
   lint:
     docker:
-      - image: cimg/node:20.4.0
+      - image: cimg/node:22.22.3
     steps:
       - checkout
 #      - restore_cache:
@@ -22,7 +22,7 @@ jobs:
 
   test:
     docker:
-      - image: cimg/node:20.4.0
+      - image: cimg/node:22.22.3
         environment:
           - REDIS_CONNECTION_STRING=redis://localhost:6379
       - image: cimg/postgres:14.0
@@ -54,12 +54,11 @@ jobs:
 #          key: node-deps-v1-{{ .Branch }}-{{ checksum "package.json" }}-{{checksum "pnpm-lock.yaml" }}
 #          paths:
 #            - node_modules
-      - run: pnpm -C main run compile-on-ci
       - run: pnpm -C tests run test-once-on-ci
 
   deploy:
     docker:
-      - image: cimg/node:20.4.0
+      - image: cimg/node:22.22.3
     steps:
       - run: curl $DEPLOY_ADDRESS
 

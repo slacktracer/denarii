@@ -25,7 +25,7 @@
     "verify": "pnpm run check-types && pnpm run lint-check && pnpm run format-check",
     "prepare": "husky install",
     "start": "pnpm -C main run start",
-    "test": "pnpm -C main run compile && pnpm -C tests run test",
+    "test": "pnpm -C tests run test",
     "x": "pnpm run execute"
   },
   "version": "1.0.0-build.14"
