@@ -21,7 +21,7 @@ All endpoints (except authentication and user creation) require an active sessio
 
 ## Prerequisites
 
-- Node.js (managed via nvm)
+- Node.js 22.18 or newer (pinned in `.node-version`): it runs the `.ts` sources directly, stripping the types — no compile step, no emitted `.js`
 - pnpm (pinned in `packageManager`; `corepack enable` installs that version)
 - PostgreSQL
 - Redis
@@ -61,7 +61,7 @@ Your current public IP must be in the inbound allowlist of both the Render Postg
 pnpm start
 ```
 
-This runs nodemon, which watches for `.ts` and `.json` changes, recompiles, and restarts the server on port 2099 with the Node.js debugger enabled (`--inspect`).
+This runs nodemon, which watches for `.ts` and `.json` changes and restarts the server on port 2099 with the Node.js debugger enabled (`--inspect`). Node strips the types itself; nothing is compiled.
 
 Point the frontend at `http://localhost:2099` (see [capim's README](https://github.com/slacktracer/capim/blob/main/README.md)). Note: the `secret` cookie isn't set over HTTP, but `connect.sid` session auth still works.
 
@@ -73,7 +73,7 @@ Start the development server (with nodemon):
 pnpm start
 ```
 
-Or compile and execute the built version:
+Or build the production bundle and run it:
 
 ```sh
 pnpm run build
@@ -92,7 +92,7 @@ From the root:
 pnpm test
 ```
 
-This compiles the main project and then runs the tests. Under the hood, the test runner:
+This runs the tests against the `.ts` sources. Under the hood, the test runner:
 
 1. Copies the Prisma schema into the test directory
 2. Starts PostgreSQL and Redis containers via Docker Compose (ports 6543 and 6380)
@@ -108,7 +108,7 @@ The tests cover all resource endpoints (accounts, operations, transfers, categor
 pnpm run build
 ```
 
-This copies source and Prisma files into `build/`, installs the dependencies from a lockfile derived from the workspace lockfile, compiles TypeScript, prunes the tree to production-only, and removes the `.ts` source files.
+This copies the source (`.ts` included) and Prisma files into `build/`, installs the dependencies from a lockfile derived from the workspace lockfile and prunes the tree to production-only. The bundle runs with Node's type stripping: `node build/main.ts` (Render's start command).
 
 ## Deploy
 
@@ -137,7 +137,7 @@ Each collection is wrapped by `makeEnhancedArray()` into a frozen array with loo
 
 1. `test.sh` starts PostgreSQL and Redis containers (ports 6543 and 6380) and runs Prisma migrations
 2. Before each test, `setup.js` clears all rows in foreign-key order via a Prisma transaction, then re-inserts everything using the raw SQL statements
-4. Vitest runs single-threaded (`threads: false`) to avoid race conditions on the shared database
+3. Vitest runs the test files one at a time (`fileParallelism: false`) to avoid race conditions on the shared database
 
 ### Usage in tests
 
@@ -168,7 +168,7 @@ Common patterns:
 | `start` | Starts the dev server via nodemon |
 | `build` | Builds the production bundle into `build/` |
 | `execute` / `x` | Runs the built production bundle |
-| `test` | Compiles main and runs the integration test suite |
+| `test` | Runs the integration test suite |
 | `lint` | Runs ESLint with auto-fix on both main and tests |
 | `lint-staged` | Runs linters on staged files only. Called by the husky pre-commit hook |
 | `prepare` | Sets up husky git hooks. Runs automatically after `pnpm install` |
@@ -176,22 +176,19 @@ Common patterns:
 | `deploy` | Bumps the prerelease version and pushes the tag to trigger CI |
 | `version` | Lifecycle hook: propagates the bumped version to `main/` and `tests/` package.json files |
 | `apply-migrations` | Applies Prisma migrations against the built schema |
-| `d` | Shortcut to clean compiled JS from main |
 
 ### Main (`main/`)
 
 | Script | Purpose |
 |--------|---------|
-| `compile` / `c` | Compiles TypeScript to JavaScript |
-| `compile-on-ci` | Same `tsc` command as `compile`, but skips the `postcompile` SQL-formatting hook. Used in CI where formatting isn't needed |
-| `check-types` | Type-checks without emitting JS files. Useful for quick validation |
-| `decompile` / `d` | Removes all compiled `.js` and `.js.map` files |
-| `execute` / `x` | Runs the server with the Node.js debugger enabled (`--inspect`) |
+| `check-types` | Type-checks the sources (`tsc --noEmit`); nothing is emitted |
+| `cli` | Runs the CLI from the sources |
+| `execute` / `x` | Runs the server from the sources with the Node.js debugger enabled (`--inspect`) |
 | `start` | Starts nodemon for development |
 | `format` | Formats all files with Prettier |
+| `format:sql` | Formats the `.sql` query files (uppercases SQL keywords, applies consistent formatting while preserving template variables) |
 | `lint` | Lints and auto-fixes with ESLint |
 | `lint-staged` | Linters on staged files only (pre-commit) |
-| `postcompile` | Runs automatically after `compile`. Formats `.sql` query files (uppercases SQL keywords, applies consistent formatting while preserving template variables) |
 
 ### Tests (`tests/`)
 
