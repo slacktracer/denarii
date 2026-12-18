@@ -9,18 +9,14 @@ export const deleteOperation = async ({
 }: deleteOperationParameter) => {
   const operation = await operations.readOperation({ operationID, userID });
 
-  const noSuchOperation = operation ?? true;
-
-  if (noSuchOperation === true) {
+  if (operation === null) {
     throw new CustomError({ id: NO_SUCH_OPERATION });
   }
 
-  if (operation) {
-    const { deletedOperation } = await operations.deleteOperation({
-      operationID,
-      userID,
-    });
+  const { deletedOperation } = await operations.deleteOperation({
+    operationID,
+    userID,
+  });
 
-    return { deletedOperation };
-  }
+  return { deletedOperation };
 };
