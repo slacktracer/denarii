@@ -13,7 +13,10 @@ import { print } from "../../../objects/print.js";
 
 const { updateOperation } = operations;
 
-export const patchOperation = async (request: Request, response: Response) => {
+export const patchOperation = async (
+  request: Request<{ operationID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { operationID } = request.params;

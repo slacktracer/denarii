@@ -4,7 +4,10 @@ import { categories } from "../../../../domain/domain.js";
 
 const { readCategory } = categories;
 
-export const getCategoryByID = async (request: Request, response: Response) => {
+export const getCategoryByID = async (
+  request: Request<{ categoryID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { categoryID } = request.params;

@@ -5,7 +5,10 @@ import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefin
 
 const { updateTagKey } = tags;
 
-export const patchTagKey = async (request: Request, response: Response) => {
+export const patchTagKey = async (
+  request: Request<{ tagKeyID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { tagKeyID } = request.params;

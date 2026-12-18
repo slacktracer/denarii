@@ -5,7 +5,7 @@ import { operations } from "../../../../domain/domain.js";
 const { readOperation } = operations;
 
 export const getOperationByID = async (
-  request: Request,
+  request: Request<{ operationID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;

@@ -5,7 +5,10 @@ import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefin
 
 const { updateUser } = users;
 
-export const patchUser = async (request: Request, response: Response) => {
+export const patchUser = async (
+  request: Request<{ userID: string }>,
+  response: Response,
+) => {
   const { email, password, username } = request.body;
 
   const { userID } = request.params;

@@ -4,7 +4,10 @@ import { transfers } from "../../../../domain/domain.js";
 
 const { readTransfer } = transfers;
 
-export const getTransferByID = async (request: Request, response: Response) => {
+export const getTransferByID = async (
+  request: Request<{ transferID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { transferID } = request.params;

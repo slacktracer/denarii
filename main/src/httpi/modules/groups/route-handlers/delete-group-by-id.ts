@@ -11,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteGroup } = groups;
 
-export const deleteGroupByID = async (request: Request, response: Response) => {
+export const deleteGroupByID = async (
+  request: Request<{ groupID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { groupID } = request.params;

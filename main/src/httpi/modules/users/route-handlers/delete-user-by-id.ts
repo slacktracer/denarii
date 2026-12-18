@@ -11,7 +11,10 @@ import { print } from "../../../objects/print.js";
 
 const { deleteUser } = users;
 
-export const deleteUserByID = async (request: Request, response: Response) => {
+export const deleteUserByID = async (
+  request: Request<{ userID: string }>,
+  response: Response,
+) => {
   const { userID } = request.params;
 
   const result = await tryCatch(deleteUser, {

@@ -12,7 +12,7 @@ import { print } from "../../../objects/print.js";
 const { deleteTagValue } = tags;
 
 export const deleteTagValueByID = async (
-  request: Request,
+  request: Request<{ tagValueID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;

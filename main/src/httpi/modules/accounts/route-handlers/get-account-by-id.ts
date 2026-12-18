@@ -4,7 +4,10 @@ import { accounts } from "../../../../domain/domain.js";
 
 const { readAccount } = accounts;
 
-export const getAccountByID = async (request: Request, response: Response) => {
+export const getAccountByID = async (
+  request: Request<{ accountID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { accountID } = request.params;
