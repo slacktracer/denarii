@@ -1,11 +1,11 @@
-import { accounts } from "../../../persistence/persistence.js";
-import type { deleteAccountParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
+import { accounts } from "../../../persistence/persistence.ts";
+import type { deleteAccountParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
 import {
   ACCOUNT_HAS_OPERATION,
   ACCOUNT_HAS_TRANSFER,
   NO_SUCH_ACCOUNT,
-} from "../../data/errors.js";
+} from "../../data/errors.ts";
 
 export const deleteAccount = async ({
   accountID,

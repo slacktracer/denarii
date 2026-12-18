@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { accounts } from "../../../../domain/domain.js";
+import { accounts } from "../../../../domain/domain.ts";
 
 const { readAccounts } = accounts;
 

@@ -2,8 +2,8 @@ import type { Request, Response } from "express";
 import express from "express";
 import { v4 as uuid } from "uuid";
 
-import { print } from "../../objects/print.js";
-import { login } from "./login/login.js";
+import { print } from "../../objects/print.ts";
+import { login } from "./login/login.ts";
 
 export const createRouter = () => {
   const authenticationRouter = express.Router();

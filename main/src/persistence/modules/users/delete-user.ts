@@ -1,5 +1,5 @@
-import type { deleteUserParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteUserParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteUser = async ({ userID }: deleteUserParameter) => {
   const result = await db.user.update({

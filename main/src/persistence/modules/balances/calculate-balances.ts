@@ -1,6 +1,6 @@
-import type { calculateBalancesParameter } from "../../../types.js";
-import { db } from "../../connect.js";
-import { itemsSumBySomeProperty } from "./items-sum-by-some-property.js";
+import type { calculateBalancesParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
+import { itemsSumBySomeProperty } from "./items-sum-by-some-property.ts";
 
 export const calculateBalances = async ({
   userID,

@@ -1,5 +1,5 @@
-import { operations } from "../../../persistence/persistence.js";
-import type { readOperationParameter } from "../../../types.js";
+import { operations } from "../../../persistence/persistence.ts";
+import type { readOperationParameter } from "../../../types.ts";
 
 export const readOperation = ({
   operationID,

@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 
-import { operations } from "../../../persistence/persistence.js";
-import { print } from "../../objects/print.js";
+import { operations } from "../../../persistence/persistence.ts";
+import { print } from "../../objects/print.ts";
 
 const {
   createOperation,

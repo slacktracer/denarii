@@ -1,5 +1,5 @@
-import type { deleteOperationParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteOperationParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteOperation = async ({
   operationID,

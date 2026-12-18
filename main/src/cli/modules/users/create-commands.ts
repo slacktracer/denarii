@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 
-import { users } from "../../../persistence/persistence.js";
-import { print } from "../../objects/print.js";
+import { users } from "../../../persistence/persistence.ts";
+import { print } from "../../objects/print.ts";
 
 const { createUser, deleteUser, readUser, readUsers, updateUser } = users;
 

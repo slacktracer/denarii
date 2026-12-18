@@ -6,8 +6,8 @@ import {
   transfers,
   tryCatch,
   UNKNOWN_ERROR,
-} from "../../../../domain/domain.js";
-import { print } from "../../../objects/print.js";
+} from "../../../../domain/domain.ts";
+import { print } from "../../../objects/print.ts";
 
 const { deleteTransfer } = transfers;
 

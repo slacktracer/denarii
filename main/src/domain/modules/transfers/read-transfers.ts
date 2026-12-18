@@ -1,6 +1,6 @@
-import { transfers } from "../../../persistence/persistence.js";
-import type { readTransfersParameter } from "../../../types.js";
-import { isDateValid } from "../../functions/is-date-valid.js";
+import { transfers } from "../../../persistence/persistence.ts";
+import type { readTransfersParameter } from "../../../types.ts";
+import { isDateValid } from "../../functions/is-date-valid.ts";
 
 export const readTransfers = ({ from, to, userID }: readTransfersParameter) => {
   const datetimeRange = [

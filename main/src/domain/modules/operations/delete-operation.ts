@@ -1,7 +1,7 @@
-import { operations } from "../../../persistence/persistence.js";
-import type { deleteOperationParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_OPERATION } from "../../data/errors.js";
+import { operations } from "../../../persistence/persistence.ts";
+import type { deleteOperationParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_OPERATION } from "../../data/errors.ts";
 
 export const deleteOperation = async ({
   operationID,

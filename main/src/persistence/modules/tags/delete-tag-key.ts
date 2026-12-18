@@ -1,5 +1,5 @@
-import type { deleteTagKeyParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteTagKeyParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteTagKey = async ({
   tagKeyID,

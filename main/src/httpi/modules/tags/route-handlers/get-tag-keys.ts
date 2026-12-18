@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { tags } from "../../../../domain/domain.js";
+import { tags } from "../../../../domain/domain.ts";
 
 const { readTagKeys } = tags;
 

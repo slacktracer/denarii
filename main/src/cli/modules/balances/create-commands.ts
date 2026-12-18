@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 
-import { balances } from "../../../persistence/persistence.js";
-import { print } from "../../objects/print.js";
+import { balances } from "../../../persistence/persistence.ts";
+import { print } from "../../objects/print.ts";
 
 const { calculateBalances } = balances;
 

@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 
-import { accounts } from "../../../persistence/persistence.js";
-import { print } from "../../objects/print.js";
+import { accounts } from "../../../persistence/persistence.ts";
+import { print } from "../../objects/print.ts";
 
 const {
   createAccount,

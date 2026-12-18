@@ -1,15 +1,15 @@
 import express from "express";
 
-import { deleteTagKeyByID } from "./route-handlers/delete-tag-key-by-id.js";
-import { deleteTagValueByID } from "./route-handlers/delete-tag-value-by-id.js";
-import { getTagKeyByID } from "./route-handlers/get-tag-key-by-id.js";
-import { getTagKeys } from "./route-handlers/get-tag-keys.js";
-import { getTagValueByID } from "./route-handlers/get-tag-value-by-id.js";
-import { getTagValues } from "./route-handlers/get-tag-values.js";
-import { patchTagKey } from "./route-handlers/patch-tag-key.js";
-import { patchTagValue } from "./route-handlers/patch-tag-value.js";
-import { postTagKey } from "./route-handlers/post-tag-key.js";
-import { postTagValue } from "./route-handlers/post-tag-value.js";
+import { deleteTagKeyByID } from "./route-handlers/delete-tag-key-by-id.ts";
+import { deleteTagValueByID } from "./route-handlers/delete-tag-value-by-id.ts";
+import { getTagKeyByID } from "./route-handlers/get-tag-key-by-id.ts";
+import { getTagKeys } from "./route-handlers/get-tag-keys.ts";
+import { getTagValueByID } from "./route-handlers/get-tag-value-by-id.ts";
+import { getTagValues } from "./route-handlers/get-tag-values.ts";
+import { patchTagKey } from "./route-handlers/patch-tag-key.ts";
+import { patchTagValue } from "./route-handlers/patch-tag-value.ts";
+import { postTagKey } from "./route-handlers/post-tag-key.ts";
+import { postTagValue } from "./route-handlers/post-tag-value.ts";
 
 export const createRouter = () => {
   const tagsRouter = express.Router();

@@ -1,7 +1,7 @@
-import { tags } from "../../../persistence/persistence.js";
-import type { deleteTagKeyParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_TAG_KEY } from "../../data/errors.js";
+import { tags } from "../../../persistence/persistence.ts";
+import type { deleteTagKeyParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_TAG_KEY } from "../../data/errors.ts";
 
 export const deleteTagKey = async ({
   tagKeyID,

@@ -1,5 +1,5 @@
-import type { readUserByUsernameParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readUserByUsernameParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readUserByUsername = async ({
   username,

@@ -1,6 +1,6 @@
-import { accounts, categories } from "../../../persistence/persistence.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_ACCOUNT, NO_SUCH_CATEGORY } from "../../data/errors.js";
+import { accounts, categories } from "../../../persistence/persistence.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_ACCOUNT, NO_SUCH_CATEGORY } from "../../data/errors.ts";
 
 export const validateOperationRelatedEntities = async ({
   accountID,

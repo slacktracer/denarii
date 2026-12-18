@@ -7,9 +7,9 @@ import {
   transfers,
   tryCatch,
   UNKNOWN_ERROR,
-} from "../../../../domain/domain.js";
-import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.js";
-import { print } from "../../../objects/print.js";
+} from "../../../../domain/domain.ts";
+import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.ts";
+import { print } from "../../../objects/print.ts";
 
 const { updateTransfer } = transfers;
 

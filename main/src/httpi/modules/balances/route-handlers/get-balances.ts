@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { balances } from "../../../../domain/domain.js";
+import { balances } from "../../../../domain/domain.ts";
 
 const { calculateBalances } = balances;
 

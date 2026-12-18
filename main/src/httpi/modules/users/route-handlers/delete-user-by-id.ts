@@ -6,8 +6,8 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
   users,
-} from "../../../../domain/domain.js";
-import { print } from "../../../objects/print.js";
+} from "../../../../domain/domain.ts";
+import { print } from "../../../objects/print.ts";
 
 const { deleteUser } = users;
 

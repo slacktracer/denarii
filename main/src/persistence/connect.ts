@@ -1,6 +1,6 @@
 import { createClient as createRedisClient } from "redis";
 
-import { createDatabaseClient } from "./create-database-client.js";
+import { createDatabaseClient } from "./create-database-client.ts";
 
 // Remember, Thiago, this file has a mock for the tests!
 // tests/mocks/persistence/connect.js

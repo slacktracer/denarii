@@ -1,5 +1,5 @@
-import type { updateGroupParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { updateGroupParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const updateGroup = async ({
   groupID,

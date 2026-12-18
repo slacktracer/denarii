@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 
-import type { createAccountParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { createAccountParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const createAccount = async ({
   data,

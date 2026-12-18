@@ -1,5 +1,5 @@
-import type { readAccountParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readAccountParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readAccount = async ({
   accountID,

@@ -1,10 +1,10 @@
 import { Command } from "commander";
 
-import { createCommands as createAccountsCommands } from "./modules/accounts/create-commands.js";
-import { createCommands as createBalancesCommands } from "./modules/balances/create-commands.js";
-import { createCommands as createOperationsCommands } from "./modules/operations/create-commands.js";
-import { createCommands as createTransfersCommands } from "./modules/transfers/create-commands.js";
-import { createCommands as createUsersCommands } from "./modules/users/create-commands.js";
+import { createCommands as createAccountsCommands } from "./modules/accounts/create-commands.ts";
+import { createCommands as createBalancesCommands } from "./modules/balances/create-commands.ts";
+import { createCommands as createOperationsCommands } from "./modules/operations/create-commands.ts";
+import { createCommands as createTransfersCommands } from "./modules/transfers/create-commands.ts";
+import { createCommands as createUsersCommands } from "./modules/users/create-commands.ts";
 
 const program = new Command();
 

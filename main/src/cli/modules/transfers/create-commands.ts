@@ -1,7 +1,7 @@
 import type { Command } from "commander";
 
-import { transfers } from "../../../persistence/persistence.js";
-import { print } from "../../objects/print.js";
+import { transfers } from "../../../persistence/persistence.ts";
+import { print } from "../../objects/print.ts";
 
 const {
   createTransfer,

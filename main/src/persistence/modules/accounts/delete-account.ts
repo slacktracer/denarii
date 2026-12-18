@@ -1,5 +1,5 @@
-import type { deleteAccountParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteAccountParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteAccount = async ({
   accountID,

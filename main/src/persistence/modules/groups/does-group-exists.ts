@@ -1,5 +1,5 @@
-import type { doesGroupExistsParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { doesGroupExistsParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const doesGroupExists = ({
   groupID,

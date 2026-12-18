@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 
-import type { createGroupParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { createGroupParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const createGroup = async ({ data, userID }: createGroupParameter) => {
   const { name } = data;

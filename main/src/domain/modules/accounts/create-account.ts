@@ -1,5 +1,5 @@
-import { accounts } from "../../../persistence/persistence.js";
-import type { createAccountParameter } from "../../../types.js";
+import { accounts } from "../../../persistence/persistence.ts";
+import type { createAccountParameter } from "../../../types.ts";
 
 export const createAccount = ({ data, userID }: createAccountParameter) =>
   accounts.createAccount({

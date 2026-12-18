@@ -1,6 +1,6 @@
-import { accounts } from "../../../persistence/persistence.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_FROM_ACCOUNT, NO_SUCH_TO_ACCOUNT } from "../../data/errors.js";
+import { accounts } from "../../../persistence/persistence.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_FROM_ACCOUNT, NO_SUCH_TO_ACCOUNT } from "../../data/errors.ts";
 
 export const validateTransferRelatedEntities = async ({
   fromAccountID,

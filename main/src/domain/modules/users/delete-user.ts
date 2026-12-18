@@ -1,7 +1,7 @@
-import { users } from "../../../persistence/persistence.js";
-import type { deleteUserParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_ACCOUNT } from "../../data/errors.js";
+import { users } from "../../../persistence/persistence.ts";
+import type { deleteUserParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_ACCOUNT } from "../../data/errors.ts";
 
 export const deleteUser = async ({ userID }: deleteUserParameter) => {
   const user = await users.readUser({ userID });

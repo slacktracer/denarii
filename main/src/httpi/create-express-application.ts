@@ -5,8 +5,8 @@ import express from "express";
 import helmet from "helmet";
 
 import packageJson from "../../package.json" with { type: "json" };
-import { db, redisClient } from "../persistence/connect.js";
-import { print } from "./objects/print.js";
+import { db, redisClient } from "../persistence/connect.ts";
+import { print } from "./objects/print.ts";
 
 const build = packageJson.version.split("-build.")[1];
 

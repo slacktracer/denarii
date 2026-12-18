@@ -1,5 +1,5 @@
-import type { readOperationParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readOperationParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readOperation = async ({
   operationID,

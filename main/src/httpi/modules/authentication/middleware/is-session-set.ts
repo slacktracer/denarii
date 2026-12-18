@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 
-import { print } from "../../../objects/print.js";
+import { print } from "../../../objects/print.ts";
 
 export const isSessionSet = (
   request: Request,

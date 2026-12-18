@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 
-import type { createCategoryParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { createCategoryParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const createCategory = async ({
   data,

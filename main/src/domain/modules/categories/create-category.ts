@@ -1,6 +1,6 @@
-import { categories } from "../../../persistence/persistence.js";
-import type { createCategoryParameter } from "../../../types.js";
-import { validateCategoryRelatedEntities } from "./validate-category-related-entities.js";
+import { categories } from "../../../persistence/persistence.ts";
+import type { createCategoryParameter } from "../../../types.ts";
+import { validateCategoryRelatedEntities } from "./validate-category-related-entities.ts";
 
 export const createCategory = async ({
   data,

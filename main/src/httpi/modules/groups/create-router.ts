@@ -1,10 +1,10 @@
 import express from "express";
 
-import { deleteGroupByID } from "./route-handlers/delete-group-by-id.js";
-import { getGroupByID } from "./route-handlers/get-group-by-id.js";
-import { getGroups } from "./route-handlers/get-groups.js";
-import { patchGroup } from "./route-handlers/patch-group.js";
-import { postGroup } from "./route-handlers/post-group.js";
+import { deleteGroupByID } from "./route-handlers/delete-group-by-id.ts";
+import { getGroupByID } from "./route-handlers/get-group-by-id.ts";
+import { getGroups } from "./route-handlers/get-groups.ts";
+import { patchGroup } from "./route-handlers/patch-group.ts";
+import { postGroup } from "./route-handlers/post-group.ts";
 
 export const createRouter = () => {
   const groupsRouter = express.Router();

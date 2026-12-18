@@ -1,5 +1,5 @@
-import type { deleteTagValueParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteTagValueParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteTagValue = async ({
   tagValueID,

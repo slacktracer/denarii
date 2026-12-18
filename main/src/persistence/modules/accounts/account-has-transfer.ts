@@ -1,5 +1,5 @@
-import type { accountHasTransferParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { accountHasTransferParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const accountHasTransfer = async ({
   accountID,

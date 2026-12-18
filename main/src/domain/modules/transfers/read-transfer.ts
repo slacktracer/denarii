@@ -1,5 +1,5 @@
-import { transfers } from "../../../persistence/persistence.js";
-import type { readTransferParameter } from "../../../types.js";
+import { transfers } from "../../../persistence/persistence.ts";
+import type { readTransferParameter } from "../../../types.ts";
 
 export const readTransfer = ({ transferID, userID }: readTransferParameter) =>
   transfers.readTransfer({ transferID, userID });

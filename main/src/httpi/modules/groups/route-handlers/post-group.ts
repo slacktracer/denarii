@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 
-import { groups } from "../../../../domain/domain.js";
+import { groups } from "../../../../domain/domain.ts";
 
 const { createGroup } = groups;
 

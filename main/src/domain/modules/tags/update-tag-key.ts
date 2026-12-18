@@ -1,5 +1,5 @@
-import { tags } from "../../../persistence/persistence.js";
-import type { updateTagKeyParameter } from "../../../types.js";
+import { tags } from "../../../persistence/persistence.ts";
+import type { updateTagKeyParameter } from "../../../types.ts";
 
 export const updateTagKey = ({
   tagKeyID,

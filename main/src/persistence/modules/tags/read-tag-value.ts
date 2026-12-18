@@ -1,5 +1,5 @@
-import type { readTagValueParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readTagValueParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readTagValue = async ({
   tagValueID,

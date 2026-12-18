@@ -1,5 +1,5 @@
-import type { readCategoryParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readCategoryParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readCategory = async ({
   categoryID,

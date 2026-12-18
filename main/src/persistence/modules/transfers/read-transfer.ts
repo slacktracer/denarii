@@ -1,5 +1,5 @@
-import type { readTransferParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readTransferParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readTransfer = async ({
   transferID,

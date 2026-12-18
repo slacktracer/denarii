@@ -1,4 +1,4 @@
-import { db } from "../../connect.js";
+import { db } from "../../connect.ts";
 
 export const readOperations = async ({
   datetimeRange,

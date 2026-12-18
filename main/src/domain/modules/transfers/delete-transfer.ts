@@ -1,7 +1,7 @@
-import { transfers } from "../../../persistence/persistence.js";
-import type { deleteTransferParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_TRANSFER } from "../../data/errors.js";
+import { transfers } from "../../../persistence/persistence.ts";
+import type { deleteTransferParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_TRANSFER } from "../../data/errors.ts";
 
 export const deleteTransfer = async ({
   transferID,

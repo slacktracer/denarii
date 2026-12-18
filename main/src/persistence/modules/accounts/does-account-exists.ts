@@ -1,5 +1,5 @@
-import type { doesAccountExistsParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { doesAccountExistsParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const doesAccountExists = ({
   accountID,

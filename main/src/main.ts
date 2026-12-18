@@ -1,4 +1,4 @@
-import "./httpi/httpi.js";
+import "./httpi/httpi.ts";
 
 process.on("uncaughtException", (...params) => {
   console.error(params);

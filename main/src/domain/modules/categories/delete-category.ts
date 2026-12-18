@@ -1,7 +1,7 @@
-import { categories } from "../../../persistence/persistence.js";
-import type { deleteCategoryParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_CATEGORY } from "../../data/errors.js";
+import { categories } from "../../../persistence/persistence.ts";
+import type { deleteCategoryParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_CATEGORY } from "../../data/errors.ts";
 
 export const deleteCategory = async ({
   categoryID,

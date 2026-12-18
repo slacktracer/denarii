@@ -1,5 +1,5 @@
-import type { deleteTransferParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { deleteTransferParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const deleteTransfer = async ({
   transferID,

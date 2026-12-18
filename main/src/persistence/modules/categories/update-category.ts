@@ -1,5 +1,5 @@
-import type { updateCategoryParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { updateCategoryParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const updateCategory = async ({
   categoryID,

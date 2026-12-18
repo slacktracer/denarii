@@ -1,10 +1,10 @@
 import express from "express";
 
-import { deleteUserByID } from "./route-handlers/delete-user-by-id.js";
-import { getUserByID } from "./route-handlers/get-user-by-id.js";
-import { getUsers } from "./route-handlers/get-users.js";
-import { patchUser } from "./route-handlers/patch-user.js";
-import { postUser } from "./route-handlers/post-user.js";
+import { deleteUserByID } from "./route-handlers/delete-user-by-id.ts";
+import { getUserByID } from "./route-handlers/get-user-by-id.ts";
+import { getUsers } from "./route-handlers/get-users.ts";
+import { patchUser } from "./route-handlers/patch-user.ts";
+import { postUser } from "./route-handlers/post-user.ts";
 
 export const createRouter = () => {
   const usersRouter = express.Router();

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 
-import { accounts } from "../../../../domain/domain.js";
-import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.js";
+import { accounts } from "../../../../domain/domain.ts";
+import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.ts";
 
 const { updateAccount } = accounts;
 

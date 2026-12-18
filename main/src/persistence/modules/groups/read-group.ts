@@ -1,5 +1,5 @@
-import type { readGroupParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readGroupParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readGroup = async ({ groupID, userID }: readGroupParameter) => {
   const group = await db.group.findFirst({

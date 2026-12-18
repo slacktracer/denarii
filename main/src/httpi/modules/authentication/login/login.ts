@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 
-import { users } from "../../../../domain/domain.js";
-import type { loginParameter } from "../../../../types.js";
+import { users } from "../../../../domain/domain.ts";
+import type { loginParameter } from "../../../../types.ts";
 
 export const login = async ({ password, username }: loginParameter) => {
   const user = await users.readUserByUsername({ username });

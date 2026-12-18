@@ -1,5 +1,5 @@
-import type { readUserParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { readUserParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const readUser = async ({ userID }: readUserParameter) => {
   const user = await db.user.findFirst({

@@ -1,7 +1,7 @@
-import { groups } from "../../../persistence/persistence.js";
-import type { deleteGroupParameter } from "../../../types.js";
-import { CustomError } from "../../custom-error.js";
-import { NO_SUCH_GROUP } from "../../data/errors.js";
+import { groups } from "../../../persistence/persistence.ts";
+import type { deleteGroupParameter } from "../../../types.ts";
+import { CustomError } from "../../custom-error.ts";
+import { NO_SUCH_GROUP } from "../../data/errors.ts";
 
 export const deleteGroup = async ({
   groupID,

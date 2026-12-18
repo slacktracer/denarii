@@ -1,5 +1,5 @@
-import { tags } from "../../../persistence/persistence.js";
-import type { createTagValueParameter } from "../../../types.js";
+import { tags } from "../../../persistence/persistence.ts";
+import type { createTagValueParameter } from "../../../types.ts";
 
 export const createTagValue = ({ data, userID }: createTagValueParameter) =>
   tags.createTagValue({

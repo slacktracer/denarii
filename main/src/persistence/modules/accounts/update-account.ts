@@ -1,5 +1,5 @@
-import type { updateAccountParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { updateAccountParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const updateAccount = async ({
   accountID,

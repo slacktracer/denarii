@@ -1,5 +1,5 @@
-import type { updateTransferParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { updateTransferParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const updateTransfer = async ({
   data,

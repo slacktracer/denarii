@@ -1,5 +1,5 @@
-import type { doesCategoryExistsParameter } from "../../../types.js";
-import { db } from "../../connect.js";
+import type { doesCategoryExistsParameter } from "../../../types.ts";
+import { db } from "../../connect.ts";
 
 export const doesCategoryExists = ({
   categoryID,

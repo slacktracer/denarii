@@ -1,6 +1,6 @@
-import { operations } from "../../../persistence/persistence.js";
-import type { updateOperationParameter } from "../../../types.js";
-import { validateOperationRelatedEntities } from "./validate-operation-related-entities.js";
+import { operations } from "../../../persistence/persistence.ts";
+import type { updateOperationParameter } from "../../../types.ts";
+import { validateOperationRelatedEntities } from "./validate-operation-related-entities.ts";
 
 export const updateOperation = async ({
   operationID,

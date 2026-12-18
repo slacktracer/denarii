@@ -1,6 +1,6 @@
-import { transfers } from "../../../persistence/persistence.js";
-import type { createTransferParameter } from "../../../types.js";
-import { validateTransferRelatedEntities } from "./validate-transfer-related-entities.js";
+import { transfers } from "../../../persistence/persistence.ts";
+import type { createTransferParameter } from "../../../types.ts";
+import { validateTransferRelatedEntities } from "./validate-transfer-related-entities.ts";
 
 export const createTransfer = async ({
   data,

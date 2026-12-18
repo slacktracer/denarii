@@ -1,6 +1,6 @@
-import { operations } from "../../../persistence/persistence.js";
-import type { readOperationsParameter } from "../../../types.js";
-import { isDateValid } from "../../functions/is-date-valid.js";
+import { operations } from "../../../persistence/persistence.ts";
+import type { readOperationsParameter } from "../../../types.ts";
+import { isDateValid } from "../../functions/is-date-valid.ts";
 
 export const readOperations = ({
   from,
