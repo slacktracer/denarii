@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { getServer } from "../../functions/get-server.js";
 import * as mockConnect from "../../mocks/persistence/connect.js";
 
-vi.mock(`../../../main/src/persistence/connect.js`, () => mockConnect);
+vi.mock(`../../../main/src/persistence/connect.ts`, () => mockConnect);
 
 describe("POST /users", () => {
   test("it returns new user", async () => {

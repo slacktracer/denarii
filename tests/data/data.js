@@ -1,6 +1,6 @@
 import squel from "squel";
 
-import { convertObjectKeysFromCamelCaseToSnakeCase } from "../../main/src/persistence/functions/convert-object-keys-from-camel-case-to-snake-case.js";
+import { convertObjectKeysFromCamelCaseToSnakeCase } from "../../main/src/persistence/functions/convert-object-keys-from-camel-case-to-snake-case.ts";
 import { handleJSONColumns } from "../functions/handle-json-columns.js";
 import { makeAccountData } from "./make-account-data.js";
 import { makeGroupAndCategoryData } from "./make-group-and-category-data.js";

@@ -3,13 +3,13 @@ import { describe, expect, test, vi } from "vitest";
 import {
   NO_SUCH_ACCOUNT,
   NO_SUCH_CATEGORY,
-} from "../../../main/src/domain/data/errors.js";
+} from "../../../main/src/domain/data/errors.ts";
 import { accounts, categories, userPasswords, users } from "../../data/data.js";
 import { getServer } from "../../functions/get-server.js";
 import { getSessionCookies } from "../../functions/get-session-cookies.js";
 import * as mockConnect from "../../mocks/persistence/connect.js";
 
-vi.mock(`../../../main/src/persistence/connect.js`, () => mockConnect);
+vi.mock(`../../../main/src/persistence/connect.ts`, () => mockConnect);
 
 const { account01, account05 } = accounts.$;
 const { category03, category05 } = categories.$;

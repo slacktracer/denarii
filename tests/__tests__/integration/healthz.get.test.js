@@ -3,7 +3,7 @@ import { describe, expect, test, vi } from "vitest";
 import { getServer } from "../../functions/get-server.js";
 import * as mockConnect from "../../mocks/persistence/connect.js";
 
-vi.mock(`../../../main/src/persistence/connect.js`, () => mockConnect);
+vi.mock(`../../../main/src/persistence/connect.ts`, () => mockConnect);
 vi.mock(`../../../main/package.json`, () => ({
   default: { version: "1.0.0-build.0" },
 }));

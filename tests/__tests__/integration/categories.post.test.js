@@ -1,12 +1,12 @@
 import { describe, expect, test, vi } from "vitest";
 
-import { NO_SUCH_GROUP } from "../../../main/src/domain/data/errors.js";
+import { NO_SUCH_GROUP } from "../../../main/src/domain/data/errors.ts";
 import { groups, userPasswords, users } from "../../data/data.js";
 import { getServer } from "../../functions/get-server.js";
 import { getSessionCookies } from "../../functions/get-session-cookies.js";
 import * as mockConnect from "../../mocks/persistence/connect.js";
 
-vi.mock(`../../../main/src/persistence/connect.js`, () => mockConnect);
+vi.mock(`../../../main/src/persistence/connect.ts`, () => mockConnect);
 
 const { group01, group03 } = groups.$;
 const { user01 } = users.$;

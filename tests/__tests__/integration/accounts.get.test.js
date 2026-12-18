@@ -5,7 +5,7 @@ import { getServer } from "../../functions/get-server.js";
 import { getSessionCookies } from "../../functions/get-session-cookies.js";
 import * as mockConnect from "../../mocks/persistence/connect.js";
 
-vi.mock(`../../../../main/src/persistence/connect.js`, () => mockConnect);
+vi.mock(`../../../../main/src/persistence/connect.ts`, () => mockConnect);
 
 const { user01 } = users.$;
 const { user01Password } = userPasswords.$;

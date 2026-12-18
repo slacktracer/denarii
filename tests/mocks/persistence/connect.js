@@ -1,6 +1,6 @@
 import { createClient as createRedisClient } from "redis";
 
-import { createDatabaseClient } from "../../../main/src/persistence/create-database-client.js";
+import { createDatabaseClient } from "../../../main/src/persistence/create-database-client.ts";
 
 export const db = createDatabaseClient();
 
