@@ -4,7 +4,10 @@ import { groups } from "../../../../domain/domain.js";
 
 const { readGroup } = groups;
 
-export const getGroupByID = async (request: Request, response: Response) => {
+export const getGroupByID = async (
+  request: Request<{ groupID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { groupID } = request.params;

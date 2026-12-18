@@ -6,11 +6,13 @@ export const itemsSumBySomeProperty = ({
   property: string;
 }) =>
   list.reduce<Record<string, number>>((reduction, item) => {
-    if (reduction[item[property]] === undefined) {
-      reduction[item[property]] = 0;
+    const key = item[property];
+
+    if (key === undefined) {
+      return reduction;
     }
 
-    reduction[item[property]] += item.amount;
+    reduction[key] = (reduction[key] ?? 0) + item.amount;
 
     return reduction;
   }, {});

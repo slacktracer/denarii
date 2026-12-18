@@ -12,7 +12,7 @@ import { print } from "../../../objects/print.js";
 const { deleteTransfer } = transfers;
 
 export const deleteTransferByID = async (
-  request: Request,
+  request: Request<{ transferID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;

@@ -12,7 +12,10 @@ import { print } from "../../../objects/print.js";
 
 const { updateCategory } = categories;
 
-export const patchCategory = async (request: Request, response: Response) => {
+export const patchCategory = async (
+  request: Request<{ categoryID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { categoryID } = request.params;

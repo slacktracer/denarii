@@ -12,7 +12,7 @@ import { print } from "../../../objects/print.js";
 const { deleteOperation } = operations;
 
 export const deleteOperationByID = async (
-  request: Request,
+  request: Request<{ operationID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;

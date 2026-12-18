@@ -4,7 +4,10 @@ import { tags } from "../../../../domain/domain.js";
 
 const { readTagKey } = tags;
 
-export const getTagKeyByID = async (request: Request, response: Response) => {
+export const getTagKeyByID = async (
+  request: Request<{ tagKeyID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { tagKeyID } = request.params;

@@ -4,6 +4,7 @@
     "exactOptionalPropertyTypes": true,
     "module": "ESNext",
     "noImplicitReturns": true,
+    "noUncheckedIndexedAccess": true,
     "noUnusedParameters": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,

@@ -5,7 +5,10 @@ import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefin
 
 const { updateGroup } = groups;
 
-export const patchGroup = async (request: Request, response: Response) => {
+export const patchGroup = async (
+  request: Request<{ groupID: string }>,
+  response: Response,
+) => {
   const { userID } = request.session.user;
 
   const { groupID } = request.params;

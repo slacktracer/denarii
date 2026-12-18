@@ -14,7 +14,7 @@ import { print } from "../../../objects/print.js";
 const { deleteAccount } = accounts;
 
 export const deleteAccountByID = async (
-  request: Request,
+  request: Request<{ accountID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;

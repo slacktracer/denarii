@@ -4,7 +4,10 @@ import { users } from "../../../../domain/domain.js";
 
 const { readUser } = users;
 
-export const getUserByID = async (request: Request, response: Response) => {
+export const getUserByID = async (
+  request: Request<{ userID: string }>,
+  response: Response,
+) => {
   const { userID } = request.params;
 
   const user = await readUser({ userID });

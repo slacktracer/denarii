@@ -12,7 +12,7 @@ import { print } from "../../../objects/print.js";
 const { deleteCategory } = categories;
 
 export const deleteCategoryByID = async (
-  request: Request,
+  request: Request<{ categoryID: string }>,
   response: Response,
 ) => {
   const { userID } = request.session.user;
