@@ -13,9 +13,7 @@ export const deleteAccount = async ({
 }: deleteAccountParameter) => {
   const account = await accounts.readAccount({ accountID, userID });
 
-  const noSuchAccount = account ?? true;
-
-  if (noSuchAccount === true) {
+  if (account === null) {
     throw new CustomError({ id: NO_SUCH_ACCOUNT });
   }
 
@@ -31,12 +29,10 @@ export const deleteAccount = async ({
     throw new CustomError({ id: ACCOUNT_HAS_TRANSFER });
   }
 
-  if (account) {
-    const { deletedAccount } = await accounts.deleteAccount({
-      accountID,
-      userID,
-    });
+  const { deletedAccount } = await accounts.deleteAccount({
+    accountID,
+    userID,
+  });
 
-    return { deletedAccount };
-  }
+  return { deletedAccount };
 };

@@ -9,18 +9,14 @@ export const deleteGroup = async ({
 }: deleteGroupParameter) => {
   const group = await groups.readGroup({ groupID, userID });
 
-  const noSuchGroup = group ?? true;
-
-  if (noSuchGroup === true) {
+  if (group === null) {
     throw new CustomError({ id: NO_SUCH_GROUP });
   }
 
-  if (group) {
-    const { deletedGroup } = await groups.deleteGroup({
-      groupID,
-      userID,
-    });
+  const { deletedGroup } = await groups.deleteGroup({
+    groupID,
+    userID,
+  });
 
-    return { deletedGroup };
-  }
+  return { deletedGroup };
 };

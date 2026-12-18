@@ -9,18 +9,14 @@ export const deleteCategory = async ({
 }: deleteCategoryParameter) => {
   const category = await categories.readCategory({ categoryID, userID });
 
-  const noSuchCategory = category ?? true;
-
-  if (noSuchCategory === true) {
+  if (category === null) {
     throw new CustomError({ id: NO_SUCH_CATEGORY });
   }
 
-  if (category) {
-    const { deletedCategory } = await categories.deleteCategory({
-      categoryID,
-      userID,
-    });
+  const { deletedCategory } = await categories.deleteCategory({
+    categoryID,
+    userID,
+  });
 
-    return { deletedCategory };
-  }
+  return { deletedCategory };
 };

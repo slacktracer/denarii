@@ -9,18 +9,14 @@ export const deleteTagValue = async ({
 }: deleteTagValueParameter) => {
   const tagValue = await tags.readTagValue({ tagValueID, userID });
 
-  const noSuchTagValue = tagValue ?? true;
-
-  if (noSuchTagValue === true) {
+  if (tagValue === null) {
     throw new CustomError({ id: NO_SUCH_TAG_VALUE });
   }
 
-  if (tagValue) {
-    const { deletedTagValue } = await tags.deleteTagValue({
-      tagValueID,
-      userID,
-    });
+  const { deletedTagValue } = await tags.deleteTagValue({
+    tagValueID,
+    userID,
+  });
 
-    return { deletedTagValue };
-  }
+  return { deletedTagValue };
 };

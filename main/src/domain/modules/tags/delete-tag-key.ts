@@ -9,18 +9,14 @@ export const deleteTagKey = async ({
 }: deleteTagKeyParameter) => {
   const tagKey = await tags.readTagKey({ tagKeyID, userID });
 
-  const noSuchTagKey = tagKey ?? true;
-
-  if (noSuchTagKey === true) {
+  if (tagKey === null) {
     throw new CustomError({ id: NO_SUCH_TAG_KEY });
   }
 
-  if (tagKey) {
-    const { deletedTagKey } = await tags.deleteTagKey({
-      tagKeyID,
-      userID,
-    });
+  const { deletedTagKey } = await tags.deleteTagKey({
+    tagKeyID,
+    userID,
+  });
 
-    return { deletedTagKey };
-  }
+  return { deletedTagKey };
 };

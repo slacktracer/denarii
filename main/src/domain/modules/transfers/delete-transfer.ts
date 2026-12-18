@@ -9,18 +9,14 @@ export const deleteTransfer = async ({
 }: deleteTransferParameter) => {
   const transfer = await transfers.readTransfer({ transferID, userID });
 
-  const noSuchTransfer = transfer ?? true;
-
-  if (noSuchTransfer === true) {
+  if (transfer === null) {
     throw new CustomError({ id: NO_SUCH_TRANSFER });
   }
 
-  if (transfer) {
-    const { deletedTransfer } = await transfers.deleteTransfer({
-      transferID,
-      userID,
-    });
+  const { deletedTransfer } = await transfers.deleteTransfer({
+    transferID,
+    userID,
+  });
 
-    return { deletedTransfer };
-  }
+  return { deletedTransfer };
 };
