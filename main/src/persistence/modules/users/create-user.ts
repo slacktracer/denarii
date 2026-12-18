@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import { randomUUID } from "crypto";
 
-import { createUserParameter } from "../../../types.js";
+import type { createUserParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
 export const createUser = async ({ data }: createUserParameter) => {

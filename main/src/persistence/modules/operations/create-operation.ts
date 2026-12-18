@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 
-import { createOperationParameter } from "../../../types.js";
+import type { createOperationParameter } from "../../../types.js";
 import { db } from "../../connect.js";
 
 export const createOperation = ({ data, userID }: createOperationParameter) => {
