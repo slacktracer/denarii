@@ -2,11 +2,11 @@
 
 # Build a production-ready, self-contained version of the app in ./build.
 #
-# The app lives in ./main. This script assembles ./build from main/'s files,
-# derives a standalone lockfile for it from the workspace lockfile (so the
-# install stays reproducible), installs the dependencies, compiles the
-# TypeScript (the compiler needs the devDependencies' type packages), prunes
-# the tree back to production-only, and removes the .ts source files.
+# The app lives in ./main. This script assembles ./build from main/'s files
+# (the .ts sources included: Node strips the types at run time), derives a
+# standalone lockfile for it from the workspace lockfile (so the install stays
+# reproducible), installs the dependencies and prunes the tree back to
+# production-only. Start the bundle with `node build/main.ts`.
 
 # Turn the workspace lockfile into a standalone one for ./build: keep the
 # settings, packages and snapshots sections, and reduce the importers to the
@@ -45,11 +45,9 @@ rm -rf ./build && \
 mkdir -p ./build/prisma && \
 cp -ar ./main/src/. ./build/ && \
 cp -ar ./main/prisma/. ./build/prisma && \
-cp ./main/package.json ./main/tsconfig.json ./build/ && \
+cp ./main/package.json ./build/ && \
 make-build-lock && \
 printf 'packages:\n  - .\nallowBuilds:\n  "@prisma/client": true\n  "@prisma/engines": true\n  bcrypt: true\n  prisma: true\n' > ./build/pnpm-workspace.yaml && \
 cd ./build && \
 pnpm install --frozen-lockfile && \
-./node_modules/.bin/tsc --project ./tsconfig.json && \
-pnpm prune --prod && \
-find ./ -name "*.ts" -type f -delete
+pnpm prune --prod
