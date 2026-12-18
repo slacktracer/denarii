@@ -7,6 +7,7 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { deleteTagValue } = tags;
@@ -15,7 +16,7 @@ export const deleteTagValueByID = async (
   request: Request<{ tagValueID: string }>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { tagValueID } = request.params;
 

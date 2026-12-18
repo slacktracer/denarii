@@ -1,12 +1,10 @@
+import type { ReadOperationsInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readOperations = async ({
   datetimeRange,
   userID,
-}: {
-  datetimeRange: (Date | undefined)[];
-  userID: string;
-}) => {
+}: ReadOperationsInput) => {
   const [from, to] = datetimeRange;
 
   const operations = await db.operation.findMany({

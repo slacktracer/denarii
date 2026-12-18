@@ -11,7 +11,7 @@ export class CustomError extends Error {
       Error.captureStackTrace(this, CustomError);
     }
 
-    this.data = data ?? {};
+    this.data = data;
     this.name = "CustomError";
   }
 }

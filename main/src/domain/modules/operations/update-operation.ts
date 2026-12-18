@@ -1,12 +1,12 @@
 import { operations } from "../../../persistence/persistence.ts";
-import type { updateOperationParameter } from "../../../types.ts";
+import type { UpdateOperationInput } from "../../../types.ts";
 import { validateOperationRelatedEntities } from "./validate-operation-related-entities.ts";
 
 export const updateOperation = async ({
   operationID,
   data,
   userID,
-}: updateOperationParameter) => {
+}: UpdateOperationInput) => {
   const { accountID, categoryID } = data;
 
   await validateOperationRelatedEntities({ accountID, categoryID, userID });

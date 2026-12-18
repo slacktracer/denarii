@@ -8,12 +8,17 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { CreateOperationBody } from "../../../../types.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { createOperation } = operations;
 
-export const postOperation = async (request: Request, response: Response) => {
-  const { userID } = request.session.user;
+export const postOperation = async (
+  request: Request<Record<string, string>, unknown, CreateOperationBody>,
+  response: Response,
+) => {
+  const { userID } = getSessionUser({ request });
 
   const {
     accountID,

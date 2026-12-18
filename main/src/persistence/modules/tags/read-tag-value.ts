@@ -1,10 +1,10 @@
-import type { readTagValueParameter } from "../../../types.ts";
+import type { ReadTagValueInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const readTagValue = async ({
   tagValueID,
   userID,
-}: readTagValueParameter) => {
+}: ReadTagValueInput) => {
   const tagValue = await db.tagValue.findFirst({
     where: {
       tagValueID,

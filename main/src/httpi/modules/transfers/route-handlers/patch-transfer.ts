@@ -8,16 +8,18 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { UpdateTransferBody } from "../../../../types.ts";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { updateTransfer } = transfers;
 
 export const patchTransfer = async (
-  request: Request<{ transferID: string }>,
+  request: Request<{ transferID: string }, unknown, UpdateTransferBody>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { transferID } = request.params;
 

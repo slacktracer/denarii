@@ -8,16 +8,18 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { UpdateOperationBody } from "../../../../types.ts";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { updateOperation } = operations;
 
 export const patchOperation = async (
-  request: Request<{ operationID: string }>,
+  request: Request<{ operationID: string }, unknown, UpdateOperationBody>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { operationID } = request.params;
 

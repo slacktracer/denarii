@@ -1,10 +1,10 @@
 import bcrypt from "bcrypt";
 import { randomUUID } from "crypto";
 
-import type { createUserParameter } from "../../../types.ts";
+import type { CreateUserInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const createUser = async ({ data }: createUserParameter) => {
+export const createUser = async ({ data }: CreateUserInput) => {
   const { email, password, username } = data;
 
   const hashedPassword = await bcrypt.hash(password, 10);

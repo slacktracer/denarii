@@ -1,12 +1,9 @@
 import { randomUUID } from "crypto";
 
-import type { createTagValueParameter } from "../../../types.ts";
+import type { CreateTagValueInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const createTagValue = async ({
-  data,
-  userID,
-}: createTagValueParameter) => {
+export const createTagValue = async ({ data, userID }: CreateTagValueInput) => {
   const { name } = data;
 
   const createdTagValue = db.tagValue.create({

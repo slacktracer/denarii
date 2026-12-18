@@ -1,10 +1,10 @@
-import type { deleteOperationParameter } from "../../../types.ts";
+import type { DeleteOperationInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const deleteOperation = async ({
   operationID,
   userID,
-}: deleteOperationParameter) => {
+}: DeleteOperationInput) => {
   const result = await db.operation.update({
     data: {
       deleted: true,

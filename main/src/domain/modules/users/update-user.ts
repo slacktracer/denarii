@@ -1,7 +1,7 @@
 import { users } from "../../../persistence/persistence.ts";
-import type { updateUserParameter } from "../../../types.ts";
+import type { UpdateUserInput } from "../../../types.ts";
 
-export const updateUser = ({ data }: updateUserParameter) =>
+export const updateUser = ({ data }: UpdateUserInput) =>
   users.updateUser({
     data,
   });

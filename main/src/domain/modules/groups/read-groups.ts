@@ -1,5 +1,5 @@
 import { groups } from "../../../persistence/persistence.ts";
-import type { readGroupsParameter } from "../../../types.ts";
+import type { ReadGroupsInput } from "../../../types.ts";
 
-export const readGroups = ({ userID }: readGroupsParameter) =>
+export const readGroups = ({ userID }: ReadGroupsInput) =>
   groups.readGroups({ userID });

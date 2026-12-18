@@ -1,11 +1,11 @@
-import type { updateGroupParameter } from "../../../types.ts";
+import type { UpdateGroupInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const updateGroup = async ({
   groupID,
   data,
   userID,
-}: updateGroupParameter) => {
+}: UpdateGroupInput) => {
   const { ...update } = data;
 
   const updatedGroup = await db.group.update({

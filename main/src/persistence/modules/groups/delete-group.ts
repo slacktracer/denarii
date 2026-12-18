@@ -1,10 +1,7 @@
-import type { deleteGroupParameter } from "../../../types.ts";
+import type { DeleteGroupInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const deleteGroup = async ({
-  groupID,
-  userID,
-}: deleteGroupParameter) => {
+export const deleteGroup = async ({ groupID, userID }: DeleteGroupInput) => {
   const result = await db.group.update({
     data: { deleted: true },
     where: {

@@ -1,12 +1,12 @@
 import { categories } from "../../../persistence/persistence.ts";
-import type { deleteCategoryParameter } from "../../../types.ts";
+import type { DeleteCategoryInput } from "../../../types.ts";
 import { CustomError } from "../../custom-error.ts";
 import { NO_SUCH_CATEGORY } from "../../data/errors.ts";
 
 export const deleteCategory = async ({
   categoryID,
   userID,
-}: deleteCategoryParameter) => {
+}: DeleteCategoryInput) => {
   const category = await categories.readCategory({ categoryID, userID });
 
   if (category === null) {

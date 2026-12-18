@@ -1,11 +1,16 @@
 import type { Request, Response } from "express";
 
 import { tags } from "../../../../domain/domain.ts";
+import type { CreateTagValueBody } from "../../../../types.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 
 const { createTagValue } = tags;
 
-export const postTagValue = async (request: Request, response: Response) => {
-  const { userID } = request.session.user;
+export const postTagValue = async (
+  request: Request<Record<string, string>, unknown, CreateTagValueBody>,
+  response: Response,
+) => {
+  const { userID } = getSessionUser({ request });
 
   const { name } = request.body;
 

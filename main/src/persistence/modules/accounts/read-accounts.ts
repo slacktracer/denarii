@@ -1,7 +1,7 @@
-import type { readAccountsParameter } from "../../../types.ts";
+import type { ReadAccountsInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const readAccounts = async ({ userID }: readAccountsParameter) => {
+export const readAccounts = async ({ userID }: ReadAccountsInput) => {
   const accounts = await db.account.findMany({ where: { userID } });
 
   return accounts;

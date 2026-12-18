@@ -1,6 +1,6 @@
 import expressSession from "express-session";
 
-import type { sessionUser } from "../types.ts";
+import type { SessionUser } from "../types.ts";
 import { createExpressApplication } from "./create-express-application.ts";
 import { createRouter as createAccountsRouter } from "./modules/accounts/create-router.ts";
 import { createRouter as createAuthenticationRouter } from "./modules/authentication/create-router.ts";
@@ -12,16 +12,21 @@ import { createRouter as createOperationsRouter } from "./modules/operations/cre
 import { createRouter as createTagsRouter } from "./modules/tags/create-router.ts";
 import { createRouter as createTransfersRouter } from "./modules/transfers/create-router.ts";
 import { createRouter as createUsersRouter } from "./modules/users/create-router.ts";
+import { print } from "./objects/print.ts";
 import { sessionStore } from "./session-store.ts";
 
 declare module "express-session" {
   interface SessionData {
-    user: sessionUser;
+    user?: SessionUser;
   }
+}
 
-  interface Session {
-    user: sessionUser;
-  }
+const sessionSecret = process.env.SESSION_SECRET;
+
+if (sessionSecret === undefined) {
+  print.error("NO_SESSION_SECRET");
+
+  process.exit(1);
 }
 
 export const expressApplication = await createExpressApplication();
@@ -33,7 +38,7 @@ expressApplication.use(
     },
     resave: false,
     saveUninitialized: false,
-    secret: process.env.SESSION_SECRET ?? "",
+    secret: sessionSecret,
     store: sessionStore,
   }),
 );

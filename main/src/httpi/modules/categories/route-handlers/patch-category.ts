@@ -7,22 +7,24 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { UpdateCategoryBody } from "../../../../types.ts";
 import { filterOutUndefinedEntries } from "../../../functions/filter-out-undefined-entries.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { updateCategory } = categories;
 
 export const patchCategory = async (
-  request: Request<{ categoryID: string }>,
+  request: Request<{ categoryID: string }, unknown, UpdateCategoryBody>,
   response: Response,
 ) => {
-  const { userID } = request.session.user;
+  const { userID } = getSessionUser({ request });
 
   const { categoryID } = request.params;
 
   const { groupID, name } = request.body;
 
-  const data = { categoryID, groupID, name };
+  const data = { groupID, name };
 
   const result = await tryCatch(updateCategory, {
     categoryID,

@@ -1,11 +1,11 @@
-import type { updateTransferParameter } from "../../../types.ts";
+import type { UpdateTransferInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const updateTransfer = async ({
   data,
   transferID,
   userID,
-}: updateTransferParameter) => {
+}: UpdateTransferInput) => {
   const { ...update } = data;
 
   const updatedTransfer = await db.transfer.update({

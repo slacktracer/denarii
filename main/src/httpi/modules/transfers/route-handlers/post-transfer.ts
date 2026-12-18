@@ -8,12 +8,17 @@ import {
   tryCatch,
   UNKNOWN_ERROR,
 } from "../../../../domain/domain.ts";
+import type { CreateTransferBody } from "../../../../types.ts";
+import { getSessionUser } from "../../../functions/get-session-user.ts";
 import { print } from "../../../objects/print.ts";
 
 const { createTransfer } = transfers;
 
-export const postTransfer = async (request: Request, response: Response) => {
-  const { userID } = request.session.user;
+export const postTransfer = async (
+  request: Request<Record<string, string>, unknown, CreateTransferBody>,
+  response: Response,
+) => {
+  const { userID } = getSessionUser({ request });
 
   const {
     amount,

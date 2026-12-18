@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import express from "express";
 import { v4 as uuid } from "uuid";
 
+import type { LoginInput } from "../../../types.ts";
 import { print } from "../../objects/print.ts";
 import { login } from "./login/login.ts";
 
@@ -10,7 +11,10 @@ export const createRouter = () => {
 
   authenticationRouter.post(
     "/login",
-    async (request: Request, response: Response) => {
+    async (
+      request: Request<Record<string, string>, unknown, LoginInput>,
+      response: Response,
+    ) => {
       const { password, username } = request.body;
 
       const user = await login({ password, username });

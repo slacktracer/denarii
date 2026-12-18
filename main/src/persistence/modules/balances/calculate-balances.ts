@@ -1,10 +1,8 @@
-import type { calculateBalancesParameter } from "../../../types.ts";
+import type { CalculateBalancesInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 import { itemsSumBySomeProperty } from "./items-sum-by-some-property.ts";
 
-export const calculateBalances = async ({
-  userID,
-}: calculateBalancesParameter) => {
+export const calculateBalances = async ({ userID }: CalculateBalancesInput) => {
   const accounts = await db.account.findMany({
     select: { accountID: true, initialAmount: true, name: true },
     where: { userID },

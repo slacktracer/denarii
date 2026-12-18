@@ -1,11 +1,11 @@
-import type { updateTagValueParameter } from "../../../types.ts";
+import type { UpdateTagValueInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
 export const updateTagValue = async ({
   tagValueID,
   data,
   userID,
-}: updateTagValueParameter) => {
+}: UpdateTagValueInput) => {
   const { ...update } = data;
 
   const updatedTagValue = await db.tagValue.update({

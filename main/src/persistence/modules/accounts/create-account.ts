@@ -1,12 +1,9 @@
 import { randomUUID } from "crypto";
 
-import type { createAccountParameter } from "../../../types.ts";
+import type { CreateAccountInput } from "../../../types.ts";
 import { db } from "../../connect.ts";
 
-export const createAccount = async ({
-  data,
-  userID,
-}: createAccountParameter) => {
+export const createAccount = async ({ data, userID }: CreateAccountInput) => {
   const { initialAmount, name } = data;
 
   const createdAccount = db.account.create({

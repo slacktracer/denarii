@@ -1,4 +1,5 @@
 import { accounts, categories } from "../../../persistence/persistence.ts";
+import type { ValidateOperationRelatedEntitiesInput } from "../../../types.ts";
 import { CustomError } from "../../custom-error.ts";
 import { NO_SUCH_ACCOUNT, NO_SUCH_CATEGORY } from "../../data/errors.ts";
 
@@ -6,11 +7,7 @@ export const validateOperationRelatedEntities = async ({
   accountID,
   categoryID,
   userID,
-}: {
-  accountID?: string | undefined;
-  categoryID?: string | undefined;
-  userID: string;
-}) => {
+}: ValidateOperationRelatedEntitiesInput) => {
   if (accountID) {
     const accountExists = await accounts.doesAccountExists({
       accountID,
