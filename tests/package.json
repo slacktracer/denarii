@@ -18,8 +18,7 @@
     "redis": "4.6.7",
     "squel": "^5.13.0",
     "supertest": "6.3.3",
-    "uuid": "9.0.0",
-    "vitest": "^0.33.0"
+    "uuid": "9.0.0"
   },
   "license": "MIT",
   "name": "denarii-test-suites",
@@ -36,5 +35,8 @@
     "test-once-on-ci": "chmod +x ./tools/test-once-on-ci.sh && ./tools/test-once-on-ci.sh"
   },
   "type": "module",
-  "version": "1.0.0-build.14"
+  "version": "1.0.0-build.14",
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
 }
