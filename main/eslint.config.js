@@ -21,6 +21,7 @@ export default tseslint.config(
       "boundaries/dependency-nodes": ["import", "dynamic-import", "export"],
     },
     rules: {
+      curly: ["error", "all"],
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
       "boundaries/dependencies": [
